@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root { --navy: #142b4a; --green: #13875b; --light: #f4f7fa; --border: #e1e7ed; --muted: #64748b; }
+        body { background: var(--light); }
+        .profile-wrapper { max-width: 1050px; margin: auto; padding: 24px; }
+        .profile-header { margin-bottom: 25px; }
+        .profile-header h1 { color: var(--navy); margin-bottom: 5px; }
+        .profile-header p { color: var(--muted); font-size: 13px; }
+        .profile-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        .profile-nav a { text-decoration: none; color: var(--navy); background: white; border: 1px solid var(--border); border-radius: 7px; padding: 10px 13px; font-size: 12px; }
+        .profile-nav a:hover { background: var(--navy); color: white; }
+        .profile-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+        .profile-card h2 { color: var(--navy); font-size: 18px; margin-top: 0; }
+        .profile-card p { color: var(--muted); font-size: 13px; }
+        .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+        .form-group { margin-bottom: 13px; }
+        .form-group label { display: block; color: var(--navy); font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select { width: 100%; padding: 11px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--green); }
+        .profile-button { background: var(--green); color: white; border: none; border-radius: 6px; padding: 11px 16px; cursor: pointer; font-size: 13px; }
+        .profile-button.secondary { background: var(--navy); }
+        .profile-button.danger { background: #a12626; }
+        .profile-avatar { width: 85px; height: 85px; border-radius: 50%; background: #e5f3ec; color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: bold; margin-bottom: 15px; }
+        .profile-status { display: inline-block; background: #e3f5eb; color: #087443; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .security-notice { background: #fff8e7; border: 1px solid #f1d99c; color: #795b16; padding: 13px; border-radius: 7px; font-size: 12px; margin-bottom: 20px; }
+        .profile-footer { text-align: center; padding: 25px; color: var(--muted); font-size: 12px; }
+        #profileMessage { font-size: 13px; margin-top: 12px; color: var(--green); }
+        @media(max-width: 600px) { .profile-wrapper { padding: 14px; } .profile-grid { grid-template-columns: 1fr; } .profile-card { padding: 17px; } }
+    </style>
+</head>
+<body>
+<div class="profile-wrapper">
+    <header class="profile-header"><h1>My Profile</h1><p>Manage your personal information and account security.</p></header>
+    <nav class="profile-nav"><a href="index.html">Dashboard</a><a href="centres.html">My Centres</a><a href="users.html">Users</a><a href="settings.html">Settings</a><a href="login.html">Login</a></nav>
+    <div class="security-notice"><strong>Prototype notice:</strong> This page currently uses sample information. Profile updates, password changes and photo uploads are not connected to a database. Do not enter real personal information or passwords.</div>
+
+    <section class="profile-card">
+        <div class="profile-avatar">U</div>
+        <h2>Account Overview</h2>
+        <p><strong>Account name:</strong> Sample User</p><p><strong>Account email:</strong> sample@example.com</p><p><strong>Account role:</strong> Centre Administrator</p><p><strong>Organisation:</strong> Sample ECD Centre</p>
+        <p><strong>Account status:</strong> <span class="profile-status">Sample Account</span></p>
+        <p><strong>Member since:</strong> To be populated from account records</p>
+    </section>
+
+    <section class="profile-card">
+        <h2>Personal Information</h2><p>Update your personal contact information.</p>
+        <form id="personalForm"><div class="profile-grid">
+            <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" value="Sample User" required></div>
+            <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" value="sample@example.com" required></div>
+            <div class="form-group"><label for="phone">Contact Number</label><input type="tel" id="phone" placeholder="Enter contact number"></div>
+            <div class="form-group"><label for="jobTitle">Position / Job Title</label><input type="text" id="jobTitle" placeholder="e.g. Centre Administrator"></div>
+        </div><button type="submit" class="profile-button">Update Personal Information</button></form>
+    </section>
+
+    <section class="profile-card">
+        <h2>Profile Picture</h2><p>A profile picture can help identify authorised users within the organisation.</p>
+        <div class="form-group"><label for="profilePicture">Choose Profile Picture</label><input type="file" id="profilePicture" accept="image/png,image/jpeg,image/webp"></div>
+        <button type="button" class="profile-button secondary" onclick="showNotice('Profile picture uploads will be connected to secure storage later.')">Upload Picture</button>
+    </section>
+
+    <section class="profile-card">
+        <h2>Change Password</h2><p>Keep your account secure by using a strong password.</p>
+        <form id="passwordForm"><div class="profile-grid">
+            <div class="form-group"><label for="currentPassword">Current Password</label><input type="password" id="currentPassword" autocomplete="off" required></div>
+            <div class="form-group"><label for="newPassword">New Password</label><input type="password" id="newPassword" minlength="12" autocomplete="new-password" required></div>
+            <div class="form-group"><label for="confirmPassword">Confirm New Password</label><input type="password" id="confirmPassword" minlength="12" autocomplete="new-password" required></div>
+        </div><button type="submit" class="profile-button">Change Password</button></form>
+    </section>
+
+    <section class="profile-card">
+        <h2>Notification Preferences</h2><p>Select the notifications you would like to receive.</p>
+        <form id="notificationForm">
+            <div class="form-group"><label><input type="checkbox" id="emailNotifications" checked> Email notifications</label></div>
+            <div class="form-group"><label><input type="checkbox" id="securityNotifications" checked> Security alerts</label></div>
+            <div class="form-group"><label><input type="checkbox" id="billingNotifications" checked> Subscription and billing notifications</label></div>
+            <div class="form-group"><label><input type="checkbox" id="systemNotifications" checked> System announcements and updates</label></div>
+            <button type="submit" class="profile-button">Save Notification Preferences</button>
+        </form>
+    </section>
+
+    <section class="profile-card">
+        <h2>Account Activity and Security</h2><p>Review account security information.</p>
+        <div class="profile-grid">
+            <div><strong>Last Login</strong><p>Not available in prototype</p></div><div><strong>Last Password Change</strong><p>Not available in prototype</p></div>
+            <div><strong>Active Sessions</strong><p>Not available in prototype</p></div><div><strong>Security Alerts</strong><p>Not available in prototype</p></div>
+        </div>
+        <button type="button" class="profile-button secondary" onclick="showNotice('Active session management will be connected to authentication later.')">Manage Sessions</button>
+    </section>
+
+    <section class="profile-card">
+        <h2>Account Actions</h2>
+        <p>Account deactivation and deletion requests must be handled through a secure process that protects organisation records and legal record-retention obligations.</p>
+        <button type="button" class="profile-button danger" onclick="showNotice('Account closure requests will require identity verification and authorised review.')">Request Account Closure</button>
+    </section>
+
+    <div id="profileMessage" role="status"></div>
+    <footer class="profile-footer">Prime Books | A product of Prime Business Hub</footer>
+</div>
+<script>
+    function showNotice(message) { alert(message); }
+    const profileMessage = document.getElementById("profileMessage");
+    document.getElementById("personalForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        profileMessage.textContent = "Profile changes are not saved because database integration is pending.";
+    });
+    document.getElementById("passwordForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        if (newPassword !== confirmPassword) {
+            profileMessage.textContent = "The new passwords do not match.";
+            return;
+        }
+        profileMessage.textContent = "Password changes are not connected yet. No password was changed.";
+        document.getElementById("currentPassword").value = "";
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+    });
+    document.getElementById("notificationForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        profileMessage.textContent = "Notification preferences are not saved yet. Database integration is pending.";
+    });
+</script>
+</body>
+</html>
