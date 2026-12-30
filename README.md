@@ -34,6 +34,7 @@ Features will be developed and tested in stages. Planned functionality is not ne
 ```text
 prime-books/
 ├── index.html
+├── centres.html
 ├── transactions.html
 ├── learners.html
 ├── creditors.html
