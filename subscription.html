@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription | Prime Books</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .subscription-container { max-width: 1100px; margin: 30px auto; padding: 20px; }
+    .subscription-header { margin-bottom: 25px; }
+    .subscription-header a { color: #087b59; font-weight: 600; text-decoration: none; }
+    .subscription-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 20px 0; }
+    .subscription-card { background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.04); }
+    .subscription-card h3 { margin-top: 0; }
+    .plan-price { font-size: 28px; font-weight: 700; color: #087b59; margin: 12px 0; }
+    .status-active { color: #087b59; font-weight: 700; }
+    .status-warning { color: #b7791f; font-weight: 700; }
+    .subscription-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #fff; }
+    .subscription-table th, .subscription-table td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    .subscription-table th { background: #f4f7f9; }
+    .subscription-button { display: inline-block; padding: 10px 16px; background: #087b59; color: #fff; border: none; border-radius: 6px; text-decoration: none; cursor: pointer; margin-top: 10px; }
+    .subscription-button.secondary { background: #183153; }
+    .subscription-notice { background: #fff8e6; border-left: 4px solid #d69e2e; padding: 15px; border-radius: 6px; margin: 20px 0; }
+    .subscription-note { color: #64748b; font-size: 13px; margin-top: 8px; }
+    @media (max-width: 600px) { .subscription-container { padding: 12px; } .subscription-table { font-size: 13px; } .subscription-table th, .subscription-table td { padding: 8px; } }
+  </style>
+</head>
+<body>
+  <main class="subscription-container">
+    <header class="subscription-header">
+      <h1>Subscription Management</h1>
+      <p>Manage your Prime Books plan, billing and payments.</p>
+      <a href="index.html">← Back to Dashboard</a>
+    </header>
+
+    <section class="subscription-card">
+      <h2>Current Subscription</h2>
+      <p><strong>Organisation:</strong> Sample ECD Centre</p>
+      <p><strong>Plan:</strong> Professional</p>
+      <p><strong>Billing cycle:</strong> Monthly</p>
+      <p><strong>Subscription amount:</strong></p>
+      <div class="plan-price">R149.00 <small>/ month</small></div>
+      <p><strong>Subscription status:</strong> <span class="status-active">Active</span></p>
+      <p><strong>Next billing date:</strong> To be confirmed</p>
+      <button class="subscription-button" type="button" onclick="alert('Subscription changes will be available once billing is connected.')">Manage Plan</button>
+    </section>
+
+    <h2>Available Plans</h2>
+    <section class="subscription-grid">
+      <article class="subscription-card">
+        <h3>Starter</h3><div class="plan-price">R99 <small>/ user / month</small></div>
+        <p>For small ECD centres starting their bookkeeping journey.</p>
+        <ul><li>Basic bookkeeping tools</li><li>Income and expense tracking</li><li>Basic financial reports</li><li>Document management</li></ul>
+        <button class="subscription-button secondary" type="button" onclick="alert('Plan selection will be enabled after payment integration.')">Select Starter</button>
+      </article>
+      <article class="subscription-card">
+        <h3>Professional</h3><div class="plan-price">R149 <small>/ user / month</small></div>
+        <p>For centres that need more complete financial management.</p>
+        <ul><li>All Starter features</li><li>Learner fee and debtor management</li><li>Creditor management</li><li>Bank reconciliation tools</li><li>Funding utilisation reports</li></ul>
+        <button class="subscription-button" type="button" onclick="alert('Plan selection will be enabled after payment integration.')">Select Professional</button>
+      </article>
+      <article class="subscription-card">
+        <h3>Accountant / Bookkeeper</h3><div class="plan-price">R249 <small>/ month</small></div>
+        <p>For professionals managing multiple authorised ECD centres.</p>
+        <ul><li>Multi-centre workspace</li><li>Client access management</li><li>Financial reporting tools</li><li>Centre switching</li><li>Professional dashboard</li></ul>
+        <button class="subscription-button secondary" type="button" onclick="alert('Plan selection will be enabled after payment integration.')">Select Professional Plan</button>
+      </article>
+    </section>
+
+    <section class="subscription-notice">
+      <h3>Payment Grace Period Policy</h3>
+      <p>Prime Books provides a five-calendar-day grace period after a failed or overdue subscription payment.</p>
+      <ul><li>The subscriber receives payment reminders.</li><li>The subscriber can resolve the outstanding payment during the grace period.</li><li>After five days without verified payment, restricted financial actions will be suspended.</li><li>Existing records will be preserved.</li><li>Reasonable read, export and billing access will remain available.</li><li>Restricted access will be restored only after payment is verified.</li></ul>
+      <p class="subscription-note">The actual enforcement of this policy requires a secure billing system and server-side subscription controls.</p>
+    </section>
+
+    <section class="subscription-card">
+      <h2>Payment History</h2><p>View your previous subscription payments and invoices.</p>
+      <div style="overflow-x:auto"><table class="subscription-table"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>Sample date</td><td>Professional subscription</td><td>R149.00</td><td>Example only</td></tr></tbody></table></div>
+      <p class="subscription-note">This is sample information. Real payment history and invoices will appear after billing integration.</p>
+    </section>
+
+    <section class="subscription-card">
+      <h2>Payment Support</h2><p>If you experience a payment problem or need assistance with your subscription, contact Prime Business Hub.</p>
+      <a class="subscription-button" href="https://wa.me/27649819118?text=Hello%20Prime%20Books%2C%20I%20need%20assistance%20with%20my%20subscription.">Contact Support</a>
+    </section>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
