@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard | Prime Books</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .staff-container { max-width: 1200px; margin: 30px auto; padding: 20px; }
+    .prototype-notice { background: #fff8e6; border-left: 4px solid #d69e2e; border-radius: 6px; padding: 14px; margin: 18px 0; font-size: 13px; }
+    .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 22px 0; }
+    .staff-card { background: #fff; padding: 20px; border: 1px solid #e3e8ee; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.04); }
+    .staff-number { font-size: 30px; font-weight: 700; color: #087b59; margin: 10px 0; }
+    .staff-muted { color: #64748b; font-size: 13px; }
+    .table-wrapper { overflow-x: auto; }
+    .staff-table { width: 100%; min-width: 650px; border-collapse: collapse; background: #fff; margin-top: 15px; }
+    .staff-table th, .staff-table td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    .staff-table th { background: #f4f7f9; }
+    .staff-link { display: inline-block; background: #183153; color: #fff; padding: 9px 13px; border-radius: 6px; text-decoration: none; margin: 5px 5px 5px 0; }
+    .staff-status { font-weight: 600; }
+    .status-complete { color: #087b59; }
+    .status-pending { color: #b7791f; }
+    .status-attention { color: #b42318; }
+    @media(max-width:650px) { .staff-container { padding: 12px; } .staff-table { font-size: 13px; } .staff-table th, .staff-table td { padding: 8px; } }
+  </style>
+</head>
+<body>
+<main class="staff-container">
+  <header>
+    <h1>Bookkeeping Staff Dashboard</h1>
+    <p>Manage assigned ECD centres and monitor bookkeeping progress.</p>
+  </header>
+  <div class="prototype-notice"><strong>Prototype notice:</strong> The information shown is sample data. This page has no authentication or centre-level access controls; do not use it to manage real client records.</div>
+
+  <section class="staff-grid">
+    <article class="staff-card"><h3>Assigned Centres</h3><div class="staff-number">2</div><p class="staff-muted">Sample centre count</p></article>
+    <article class="staff-card"><h3>Awaiting Documents</h3><div class="staff-number">1</div><p class="staff-muted">Sample outstanding requests</p></article>
+    <article class="staff-card"><h3>Bookkeeping Pending</h3><div class="staff-number">1</div><p class="staff-muted">Sample pending work</p></article>
+    <article class="staff-card"><h3>Completed This Month</h3><div class="staff-number">1</div><p class="staff-muted">Sample completion count</p></article>
+  </section>
+
+  <section class="staff-card">
+    <h2>My Assigned ECD Centres</h2>
+    <p class="staff-muted">Only centres that have authorised your account should appear here.</p>
+    <div class="table-wrapper"><table class="staff-table"><thead><tr><th>ECD Centre</th><th>Bookkeeping Period</th><th>Documents</th><th>Progress</th><th>Action</th></tr></thead><tbody>
+      <tr><td>Sample ECD Centre A</td><td>December 2026</td><td>Complete</td><td><span class="staff-status status-complete">Completed</span></td><td><a href="centres.html">Open</a></td></tr>
+      <tr><td>Sample ECD Centre B</td><td>December 2026</td><td>Outstanding</td><td><span class="staff-status status-pending">In progress</span></td><td><a href="documents.html">Review</a></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="staff-card">
+    <h2>Quick Access</h2>
+    <a class="staff-link" href="centres.html">Manage Centres</a>
+    <a class="staff-link" href="transactions.html">Transactions</a>
+    <a class="staff-link" href="learners.html">Learners &amp; Debtors</a>
+    <a class="staff-link" href="creditors.html">Creditors</a>
+    <a class="staff-link" href="funding.html">Funding</a>
+    <a class="staff-link" href="documents.html">Documents</a>
+    <a class="staff-link" href="reports.html">Financial Reports</a>
+    <a class="staff-link" href="activity-log.html">Activity Log</a>
+  </section>
+
+  <section class="staff-card">
+    <h2>Recent Client Activity</h2>
+    <div class="table-wrapper"><table class="staff-table"><thead><tr><th>Activity</th><th>Centre</th><th>Date</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Bank statement received</td><td>Sample ECD Centre A</td><td>Sample date</td><td>Received</td></tr>
+      <tr><td>Monthly report preparation</td><td>Sample ECD Centre B</td><td>Sample date</td><td>Pending</td></tr>
+    </tbody></table></div>
+    <p class="staff-muted">Sample information only. Real activity must be generated from authenticated user actions and recorded in the database.</p>
+  </section>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
