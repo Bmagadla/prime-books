@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Management | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .documents-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .notice {
+            background: #eaf3ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card,
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin: 0 0 10px;
+        }
+
+        .summary-card h2 {
+            color: #12304a;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .section-card h2 {
+            color: #12304a;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .primary-btn {
+            background: #087f5b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-received {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #946200;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .folder-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            background: #f8fafc;
+        }
+
+        .folder-card h3 {
+            margin: 0 0 8px;
+            color: #12304a;
+            font-size: 16px;
+        }
+
+        .folder-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .helper-text {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .documents-page {
+                padding: 14px;
+            }
+
+            .section-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="documents-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Document Management</h1>
+            <p>Organise and manage ECD centre financial records.</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <div class="notice">
+        <strong>Prototype notice:</strong>
+        This page demonstrates the planned document management
+        interface. Files are not yet uploaded to secure storage.
+        Use fictional information during development.
+    </div>
+
+    <!-- DOCUMENT SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Documents</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Documents Received</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Outstanding Documents</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Pending Review</p>
+            <h2>0</h2>
+        </div>
+
+    </section>
+
+    <!-- UPLOAD DOCUMENT -->
+
+    <section class="section-card">
+
+        <h2>1. Upload a Document</h2>
+
+        <form id="documentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="centreName">ECD Centre *</label>
+                    <select id="centreName" required>
+                        <option value="">Select centre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentCategory">Document Category *</label>
+                    <select id="documentCategory" required>
+                        <option value="">Select category</option>
+                        <option>Bank Statements</option>
+                        <option>Receipts and Invoices</option>
+                        <option>Income and Funding</option>
+                        <option>Payroll Records</option>
+                        <option>Learner Fee Records</option>
+                        <option>Tax and Compliance</option>
+                        <option>Funding Agreements</option>
+                        <option>Financial Reports</option>
+                        <option>Other Documents</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentName">Document Name *</label>
+                    <input type="text" id="documentName"
+                           placeholder="Example: March Bank Statement" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="financialYear">Financial Year *</label>
+                    <input type="text" id="financialYear"
+                           placeholder="Example: 2027" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentMonth">Month</label>
+                    <select id="documentMonth">
+                        <option value="">Select month</option>
+                        <option>January</option>
+                        <option>February</option>
+                        <option>March</option>
+                        <option>April</option>
+                        <option>May</option>
+                        <option>June</option>
+                        <option>July</option>
+                        <option>August</option>
+                        <option>September</option>
+                        <option>October</option>
+                        <option>November</option>
+                        <option>December</option>
+                        <option>Not applicable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentDate">Document Date</label>
+                    <input type="date" id="documentDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="documentFile">Choose File *</label>
+                    <input type="file" id="documentFile"
+                           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.csv"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentNotes">Description / Notes</label>
+                    <textarea id="documentNotes"
+                              placeholder="Enter additional information"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Upload Document
+            </button>
+
+        </form>
+
+        <p class="helper-text">
+            Planned formats include PDF, Word, Excel, CSV and images.
+            Actual file limits and format validation will be enforced
+            by secure storage.
+        </p>
+
+    </section>
+
+    <!-- DOCUMENT FOLDERS -->
+
+    <section class="section-card">
+
+        <h2>2. Document Filing Structure</h2>
+
+        <p>
+            Each ECD centre will have its own separate document library.
+            Records will be organised by financial year and month.
+        </p>
+
+        <div class="folder-grid">
+
+            <div class="folder-card">
+                <h3>Bank Statements</h3>
+                <p>Monthly bank statements and reconciliation records.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Income and Funding</h3>
+                <p>Funding receipts, donations and other income evidence.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Expenses</h3>
+                <p>Receipts, supplier invoices and payment evidence.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Payroll</h3>
+                <p>Salary records and payroll supporting documents.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Learner Fees</h3>
+                <p>Fee schedules, payment records and related documents.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Tax and Compliance</h3>
+                <p>Relevant tax and organisational compliance records.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Funding Agreements</h3>
+                <p>Approval letters, agreements and reporting documents.</p>
+            </div>
+
+            <div class="folder-card">
+                <h3>Financial Reports</h3>
+                <p>Monthly, annual and funding utilisation reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DOCUMENT REGISTER -->
+
+    <section class="section-card">
+
+        <h2>3. Document Register</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="searchDocument">Search Documents</label>
+                <input type="search" id="searchDocument"
+                       placeholder="Search by document name">
+            </div>
+
+            <div class="form-group">
+                <label for="filterCategory">Filter by Category</label>
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option>Bank Statements</option>
+                    <option>Receipts and Invoices</option>
+                    <option>Income and Funding</option>
+                    <option>Payroll Records</option>
+                    <option>Learner Fee Records</option>
+                    <option>Tax and Compliance</option>
+                    <option>Funding Agreements</option>
+                    <option>Financial Reports</option>
+                    <option>Other Documents</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filterYear">Financial Year</label>
+                <input type="text" id="filterYear" placeholder="Example: 2027">
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document Name</th>
+                        <th>Centre</th>
+                        <th>Category</th>
+                        <th>Financial Year</th>
+                        <th>Month</th>
+                        <th>Upload Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="8">No documents uploaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- MISSING DOCUMENTS -->
+
+    <section class="section-card">
+
+        <h2>4. Missing Documents Checklist</h2>
+
+        <p>
+            This checklist will help bookkeepers identify records
+            still needed to complete monthly bookkeeping.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Required Document</th>
+                        <th>Frequency</th>
+                        <th>Expected Period</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Bank Statement</td>
+                        <td>Monthly</td>
+                        <td>Selected month</td>
+                        <td><span class="status status-pending">Awaiting setup</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Expense Receipts</td>
+                        <td>Monthly</td>
+                        <td>Selected month</td>
+                        <td><span class="status status-pending">Awaiting setup</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Income Records</td>
+                        <td>Monthly</td>
+                        <td>Selected month</td>
+                        <td><span class="status status-pending">Awaiting setup</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Payroll Records</td>
+                        <td>Monthly</td>
+                        <td>Selected month</td>
+                        <td><span class="status status-pending">Awaiting setup</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Funding Supporting Documents</td>
+                        <td>As required</td>
+                        <td>Funding period</td>
+                        <td><span class="status status-pending">Awaiting setup</span></td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="helper-text">
+            Required documents and deadlines must be configurable
+            for each centre and funding programme.
+        </p>
+
+    </section>
+
+    <!-- ACCESS CONTROL -->
+
+    <section class="section-card">
+
+        <h2>5. Document Access and Security</h2>
+
+        <ul>
+            <li>Each centre can only access its own documents.</li>
+            <li>Directors can manage authorised user access.</li>
+            <li>Bookkeepers can access documents for centres assigned to them.</li>
+            <li>Payroll and sensitive personal records require restricted permissions.</li>
+            <li>Document uploads, replacements and deletions must be recorded in an audit trail.</li>
+            <li>Backups and secure document storage will be required.</li>
+        </ul>
+
+    </section>
+
+    <footer class="page-footer">
+        Prime Books | A product of Prime Business Hub
+    </footer>
+
+</main>
+
+<script>
+    // Prototype only. No files are uploaded or stored.
+    document.getElementById("documentForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Document upload interface is ready. Secure storage and database connection are still required.");
+    });
+
+    // Placeholder search feedback.
+    document.getElementById("searchDocument").addEventListener("input", function() {
+        console.log("Document search will be connected to the document database.");
+    });
+
+    document.getElementById("filterCategory").addEventListener("change", function() {
+        console.log("Category filtering will be connected to the document database.");
+    });
+</script>
+
+</body>
+</html>
