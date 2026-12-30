@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Learners &amp; Debtors | Prime Books</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Learners &amp; Debtors</h1>
+  <p>Manage learner profiles, school fees and parent accounts.</p>
+  <a href="index.html">&larr; Back to Dashboard</a>
+</header>
+
+<main class="learners-page">
+
+  <section class="learner-notice">
+    <h2>Prototype Notice</h2>
+    <p>
+      This is an interface prototype. Saving records, generating
+      payment references and producing PDF receipts will require
+      secure backend services. Use fictional information during development.
+    </p>
+  </section>
+
+  <section class="learner-summary">
+    <h2>Debtor Overview</h2>
+    <div class="summary-grid">
+      <article class="summary-card">
+        <h3>Registered Learners</h3>
+        <p>0</p>
+      </article>
+      <article class="summary-card">
+        <h3>Fees Expected</h3>
+        <p>R0.00</p>
+      </article>
+      <article class="summary-card">
+        <h3>Payments Received</h3>
+        <p>R0.00</p>
+      </article>
+      <article class="summary-card">
+        <h3>Outstanding Debtors</h3>
+        <p>R0.00</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="learner-registration">
+    <h2>Register a Learner</h2>
+
+    <form id="learner-form">
+
+      <h3>Learner Details</h3>
+
+      <label for="first-name">First Name</label>
+      <input type="text" id="first-name" required>
+
+      <label for="last-name">Surname</label>
+      <input type="text" id="last-name" required>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob">
+
+      <label for="id-number">Identity Number (optional)</label>
+      <input type="text" id="id-number"
+        placeholder="Only capture when necessary">
+
+      <label for="class-group">Class / Age Group</label>
+      <input type="text" id="class-group"
+        placeholder="e.g. 3–4 years">
+
+      <label for="enrolment-date">Enrolment Date</label>
+      <input type="date" id="enrolment-date">
+
+      <h3>Parent / Guardian Details</h3>
+
+      <label for="guardian-name">Full Name</label>
+      <input type="text" id="guardian-name" required>
+
+      <label for="guardian-phone">Contact Number</label>
+      <input type="tel" id="guardian-phone" required>
+
+      <label for="guardian-email">Email Address</label>
+      <input type="email" id="guardian-email">
+
+      <label for="family-account">Family / Sibling Account Reference</label>
+      <input type="text" id="family-account"
+        placeholder="Optional sibling account link">
+
+      <h3>School Fee Arrangement</h3>
+
+      <label for="monthly-fee">Monthly Fee (R)</label>
+      <input type="number" id="monthly-fee"
+        min="0" step="0.01" required>
+
+      <label for="registration-fee">Registration Fee (R)</label>
+      <input type="number" id="registration-fee"
+        min="0" step="0.01" value="0">
+
+      <label for="due-day">Monthly Payment Due Day</label>
+      <select id="due-day">
+        <option value="">Select due day</option>
+        <option value="1">1st of the month</option>
+        <option value="5">5th of the month</option>
+        <option value="7">7th of the month</option>
+        <option value="15">15th of the month</option>
+        <option value="25">25th of the month</option>
+        <option value="last">Last day of the month</option>
+      </select>
+
+      <label for="discount">Approved Discount (R)</label>
+      <input type="number" id="discount"
+        min="0" step="0.01" value="0">
+
+      <label for="fee-notes">Fee Arrangement Notes</label>
+      <textarea id="fee-notes" rows="3"
+        placeholder="Explain any special fee arrangement"></textarea>
+
+      <button type="submit">Save Learner Profile</button>
+
+    </form>
+  </section>
+
+  <section class="payment-reference">
+    <h2>Learner Payment Reference</h2>
+    <p>
+      Every learner will receive a unique payment reference
+      linked to their ECD centre and debtor account.
+    </p>
+
+    <div class="reference-example">
+      <h3>Example Reference</h3>
+      <p><strong>PB-ZAM-0001</strong></p>
+      <small>
+        Example only. The system will generate unique references
+        once the backend is implemented.
+      </small>
+    </div>
+
+    <p>
+      Bank statement imports will use these references to suggest
+      payment matches. Unidentified or duplicate references will
+      require manual review.
+    </p>
+  </section>
+
+  <section class="record-payment">
+    <h2>Record Debtor Payment</h2>
+
+    <form id="debtor-payment-form">
+
+      <label for="payment-learner">Learner / Debtor</label>
+      <input type="text" id="payment-learner"
+        placeholder="Learner name or payment reference" required>
+
+      <label for="payment-date">Payment Date</label>
+      <input type="date" id="payment-date" required>
+
+      <label for="payment-amount">Amount Received (R)</label>
+      <input type="number" id="payment-amount"
+        min="0.01" step="0.01" required>
+
+      <label for="payment-method">Payment Method</label>
+      <select id="payment-method" required>
+        <option value="">Select method</option>
+        <option>Bank Transfer</option>
+        <option>Cash</option>
+        <option>Card</option>
+        <option>Other</option>
+      </select>
+
+      <label for="payment-reference">Payment Reference</label>
+      <input type="text" id="payment-reference">
+
+      <label for="payment-allocation">Payment Allocation</label>
+      <select id="payment-allocation">
+        <option value="fees">School Fees</option>
+        <option value="registration">Registration Fee</option>
+        <option value="other">Other Approved Charge</option>
+      </select>
+
+      <button type="submit">Record Payment</button>
+
+    </form>
+
+    <p>
+      Once a payment is recorded and confirmed, the completed system
+      will generate a numbered receipt showing the payer, learner,
+      amount, payment date and remaining balance.
+    </p>
+  </section>
+
+  <section class="debtor-register">
+    <h2>Learner Debtor Register</h2>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Learner</th>
+            <th>Parent / Guardian</th>
+            <th>Payment Reference</th>
+            <th>Monthly Fee</th>
+            <th>Paid</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="6">
+              No learner records available yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="receipt-management">
+    <h2>Receipts and Debtor Statements</h2>
+    <p>
+      The completed system will allow authorised users to
+      generate, download and print PDF receipts and individual
+      learner statements showing charges, payments and balances.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Prime Books | A product of Prime Business Hub</p>
+</footer>
+
+</body>
+</html>
