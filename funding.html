@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funding Management | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .funding-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 6px;
+        }
+
+        .back-link {
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .notice {
+            background: #eaf3ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card,
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin: 0 0 10px;
+        }
+
+        .summary-card h2 {
+            color: #12304a;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .section-card h2 {
+            color: #12304a;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+        }
+
+        .primary-btn {
+            background: #087f5b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #946200;
+        }
+
+        .status-complete {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .helper-text {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: #087f5b;
+            height: 100%;
+            width: 0%;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .funding-page {
+                padding: 14px;
+            }
+
+            .section-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="funding-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Funding Management</h1>
+            <p>Monitor funding received, expenditure and remaining balances.</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <div class="notice">
+        <strong>Prototype notice:</strong>
+        This module is an early interface. Funding records, calculations,
+        document uploads and reports will require a secure database and
+        accounting logic. Use fictional information during development.
+    </div>
+
+    <!-- FUNDING SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Funding Received</p>
+            <h2>R0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Allocated Expenditure</p>
+            <h2>R0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Remaining Funding</p>
+            <h2>R0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Active Funding Allocations</p>
+            <h2>0</h2>
+        </div>
+
+    </section>
+
+    <!-- ADD FUNDING ALLOCATION -->
+
+    <section class="section-card">
+
+        <h2>1. Register Funding Allocation</h2>
+
+        <form id="fundingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fundingSource">Funding Source *</label>
+                    <select id="fundingSource" required>
+                        <option value="">Select source</option>
+                        <option>Government Funding</option>
+                        <option>Provincial ECD Funding</option>
+                        <option>Municipal Funding</option>
+                        <option>Private Donation</option>
+                        <option>Corporate Sponsorship</option>
+                        <option>Foundation / Trust</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingName">Funding Programme / Name *</label>
+                    <input type="text" id="fundingName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingReference">Allocation Reference</label>
+                    <input type="text" id="fundingReference">
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingPeriod">Funding Period *</label>
+                    <input type="text" id="fundingPeriod"
+                           placeholder="Example: April 2027 - March 2028" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingReceivedDate">Date Received *</label>
+                    <input type="date" id="fundingReceivedDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingAmount">Amount Received (R) *</label>
+                    <input type="number" id="fundingAmount"
+                           min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingConditions">Funding Conditions</label>
+                    <textarea id="fundingConditions"
+                              placeholder="Enter any spending restrictions or conditions"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingDocument">Upload Approval / Agreement</label>
+                    <input type="file" id="fundingDocument"
+                           accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Register Funding
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- LINK EXPENDITURE -->
+
+    <section class="section-card">
+
+        <h2>2. Link Expenditure to Funding</h2>
+
+        <p>
+            Record expenditure against a specific funding allocation.
+            This helps the centre monitor how each allocation is used.
+        </p>
+
+        <form id="expenditureForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="expenditureFunding">Funding Allocation *</label>
+                    <select id="expenditureFunding" required>
+                        <option value="">Select funding allocation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureDate">Expenditure Date *</label>
+                    <input type="date" id="expenditureDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureCategory">Expense Category *</label>
+                    <select id="expenditureCategory" required>
+                        <option value="">Select category</option>
+                        <option>Salaries and Wages</option>
+                        <option>Food and Groceries</option>
+                        <option>Educational Materials</option>
+                        <option>Rent</option>
+                        <option>Utilities</option>
+                        <option>Cleaning Supplies</option>
+                        <option>Transport</option>
+                        <option>Maintenance</option>
+                        <option>Administration</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureDescription">Description *</label>
+                    <input type="text" id="expenditureDescription" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureAmount">Amount (R) *</label>
+                    <input type="number" id="expenditureAmount"
+                           min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureReference">Transaction Reference</label>
+                    <input type="text" id="expenditureReference">
+                </div>
+
+                <div class="form-group">
+                    <label for="expenditureProof">Upload Supporting Document</label>
+                    <input type="file" id="expenditureProof"
+                           accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Record Funded Expenditure
+            </button>
+
+            <p class="helper-text">
+                Expenditure must also be recorded in the main accounting
+                transactions. Linking it to funding must not create a
+                duplicate expense.
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- FUNDING REGISTER -->
+
+    <section class="section-card">
+
+        <h2>3. Funding Allocation Register</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Funding Programme</th>
+                        <th>Source</th>
+                        <th>Reference</th>
+                        <th>Period</th>
+                        <th>Received</th>
+                        <th>Spent</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="8">No funding allocations recorded.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FUNDING UTILISATION -->
+
+    <section class="section-card">
+
+        <h2>4. Funding Utilisation Overview</h2>
+
+        <p>
+            The system will calculate the percentage of each funding
+            allocation spent and the amount still available.
+        </p>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <p>Utilisation Percentage</p>
+                <h2>0%</h2>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <p>Unspent Funding</p>
+                <h2>R0.00</h2>
+            </div>
+
+        </div>
+
+        <p class="helper-text">
+            Utilisation calculations will use approved funding expenditure
+            and the relevant programme's rules.
+        </p>
+
+    </section>
+
+    <!-- SUPPORTING DOCUMENTS -->
+
+    <section class="section-card">
+
+        <h2>5. Funding Supporting Documents</h2>
+
+        <p>Planned document management:</p>
+
+        <ul>
+            <li>Funding approval letters.</li>
+            <li>Signed funding agreements.</li>
+            <li>Bank statements showing funding received.</li>
+            <li>Invoices and receipts for funded expenditure.</li>
+            <li>Payroll records where required.</li>
+            <li>Funding utilisation reports.</li>
+            <li>Submission and reporting confirmations.</li>
+        </ul>
+
+    </section>
+
+    <!-- REPORTS -->
+
+    <section class="section-card">
+
+        <h2>6. Funding Reports</h2>
+
+        <ul>
+            <li>Funding received report.</li>
+            <li>Funding expenditure report.</li>
+            <li>Remaining balance report.</li>
+            <li>Funding utilisation report.</li>
+            <li>Funding period comparison.</li>
+            <li>Missing supporting documents report.</li>
+        </ul>
+
+        <p class="helper-text">
+            PDF and Excel downloads will be activated during report
+            development. Reports will need to follow each funder's
+            actual reporting requirements.
+        </p>
+
+    </section>
+
+    <footer class="page-footer">
+        Prime Books | A product of Prime Business Hub
+    </footer>
+
+</main>
+
+<script>
+    // Prototype only. These forms do not save records.
+    document.getElementById("fundingForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Funding registration interface is ready. Database connection is still required.");
+    });
+
+    document.getElementById("expenditureForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Funding expenditure interface is ready. Database connection is still required.");
+    });
+</script>
+
+</body>
+</html>
