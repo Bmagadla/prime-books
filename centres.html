@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECD Centre Management | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .centres-page { max-width: 1200px; margin: auto; padding: 24px; }
+        .page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .back-link { color: #087f5b; text-decoration: none; font-weight: 600; }
+        .notice { background: #eaf3ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin-bottom: 24px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .summary-card, .section-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+        .summary-card p { color: #64748b; margin: 0 0 10px; }
+        .summary-card h2 { color: #12304a; margin: 0; font-size: 25px; }
+        .section-card h2 { color: #12304a; margin-top: 0; margin-bottom: 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group label { font-weight: 600; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .form-group textarea { min-height: 75px; }
+        .primary-btn { background: #087f5b; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 18px; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th, td { padding: 13px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        th { background: #f1f5f9; color: #334155; }
+        .status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .status-active { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fff4d6; color: #946200; }
+        .status-inactive { background: #fee2e2; color: #991b1b; }
+        .centre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+        .centre-card { border: 1px solid #e2e8f0; border-radius: 9px; padding: 18px; background: #f8fafc; }
+        .centre-card h3 { margin-top: 0; color: #12304a; }
+        .centre-card p { font-size: 14px; color: #64748b; }
+        .helper-text { color: #64748b; font-size: 13px; }
+        .page-footer { text-align: center; color: #64748b; padding: 20px; font-size: 13px; }
+        @media (max-width: 600px) { .centres-page { padding: 14px; } .section-card { padding: 16px; } }
+    </style>
+</head>
+<body>
+<main class="centres-page">
+    <div class="page-heading">
+        <div><h1>ECD Centre Management</h1><p>Register and manage ECD centres and branches.</p></div>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+    <div class="notice"><strong>Prototype notice:</strong> This page demonstrates the centre management interface. Centre information and user permissions are not yet saved to a secure database. Use fictional information during development.</div>
+
+    <section class="summary-grid">
+        <div class="summary-card"><p>Total Registered Centres</p><h2>0</h2></div>
+        <div class="summary-card"><p>Active Centres</p><h2>0</h2></div>
+        <div class="summary-card"><p>Centres with Branches</p><h2>0</h2></div>
+        <div class="summary-card"><p>Pending Centre Profiles</p><h2>0</h2></div>
+    </section>
+
+    <section class="section-card">
+        <h2>1. Register an ECD Centre</h2>
+        <form id="centreForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="centreName">ECD Centre Name *</label><input type="text" id="centreName" required></div>
+                <div class="form-group"><label for="centreType">Organisation Type *</label><select id="centreType" required><option value="">Select type</option><option>Non-Profit Organisation</option><option>Private ECD Centre</option><option>Community-Based ECD Centre</option><option>Other</option></select></div>
+                <div class="form-group"><label for="centreEmail">Centre Email Address</label><input type="email" id="centreEmail"></div>
+                <div class="form-group"><label for="centrePhone">Centre Contact Number *</label><input type="tel" id="centrePhone" required></div>
+                <div class="form-group"><label for="centreAddress">Physical Address *</label><input type="text" id="centreAddress" required></div>
+                <div class="form-group"><label for="centreCity">Town / City *</label><input type="text" id="centreCity" required></div>
+                <div class="form-group"><label for="centreProvince">Province *</label><select id="centreProvince" required><option value="">Select province</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option></select></div>
+                <div class="form-group"><label for="centrePostal">Postal Code</label><input type="text" id="centrePostal"></div>
+            </div>
+            <h3>Director / Principal Details</h3>
+            <div class="form-grid">
+                <div class="form-group"><label for="directorName">Full Name *</label><input type="text" id="directorName" required></div>
+                <div class="form-group"><label for="directorPhone">Contact Number *</label><input type="tel" id="directorPhone" required></div>
+                <div class="form-group"><label for="directorEmail">Email Address</label><input type="email" id="directorEmail"></div>
+            </div>
+            <button type="submit" class="primary-btn">Register Centre</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>2. Registration and Compliance Information</h2>
+        <form id="complianceForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="npoNumber">NPO Registration Number</label><input type="text" id="npoNumber"></div>
+                <div class="form-group"><label for="cipcNumber">CIPC Registration Number</label><input type="text" id="cipcNumber"></div>
+                <div class="form-group"><label for="ecdNumber">ECD Registration / Programme Number</label><input type="text" id="ecdNumber"></div>
+                <div class="form-group"><label for="sarsNumber">SARS Tax Reference Number</label><input type="text" id="sarsNumber"></div>
+                <div class="form-group"><label for="fundingStatus">Funding Approval Status</label><select id="fundingStatus"><option value="">Select status</option><option>Approved</option><option>Pending</option><option>Not Approved</option><option>Not Applicable</option></select></div>
+                <div class="form-group"><label for="registrationStatus">Centre Registration Status</label><select id="registrationStatus"><option value="">Select status</option><option>Registered</option><option>Pending</option><option>In Process</option><option>Not Applicable</option></select></div>
+            </div>
+            <p class="helper-text">Only collect registration and tax information that is relevant to the centre. Access to sensitive information must be restricted.</p>
+            <button type="submit" class="primary-btn">Save Compliance Information</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>3. Centre Financial Settings</h2>
+        <form id="financialForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="financialYearStart">Financial Year Start *</label><select id="financialYearStart" required><option value="">Select month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+                <div class="form-group"><label for="accountingBasis">Accounting Basis *</label><select id="accountingBasis" required><option value="">Select basis</option><option>Accrual Basis</option><option>Cash Basis</option></select></div>
+                <div class="form-group"><label for="centreCurrency">Currency</label><select id="centreCurrency"><option value="ZAR">South African Rand (ZAR)</option></select></div>
+                <div class="form-group"><label for="centreStatus">Centre Status</label><select id="centreStatus"><option>Active</option><option>Pending Setup</option><option>Inactive</option></select></div>
+            </div>
+            <button type="submit" class="primary-btn">Save Financial Settings</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>4. Centre Bank Account Details</h2>
+        <p>Bank details will be used for reconciliation and financial reporting. Access must be limited to authorised users.</p>
+        <form id="bankForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="bankName">Bank Name</label><select id="bankName"><option value="">Select bank</option><option>ABSA</option><option>Capitec</option><option>FNB</option><option>Nedbank</option><option>Standard Bank</option><option>TymeBank</option><option>Other</option></select></div>
+                <div class="form-group"><label for="accountName">Account Holder Name</label><input type="text" id="accountName"></div>
+                <div class="form-group"><label for="accountNumber">Bank Account Number</label><input type="password" id="accountNumber" autocomplete="off"></div>
+                <div class="form-group"><label for="accountType">Account Type</label><select id="accountType"><option value="">Select account type</option><option>Cheque / Current</option><option>Savings</option><option>Business Account</option><option>Other</option></select></div>
+            </div>
+            <p class="helper-text">Bank information must be encrypted and protected by backend access controls. This prototype does not save it.</p>
+            <button type="submit" class="primary-btn">Save Bank Details</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>5. Manage Centre Branches</h2>
+        <p>An organisation may have more than one ECD centre or branch. Each branch must have its own financial records while remaining linked to its parent organisation.</p>
+        <form id="branchForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="parentCentre">Parent Organisation *</label><select id="parentCentre" required><option value="">Select parent organisation</option></select></div>
+                <div class="form-group"><label for="branchName">Branch Name *</label><input type="text" id="branchName" required></div>
+                <div class="form-group"><label for="branchAddress">Branch Address *</label><input type="text" id="branchAddress" required></div>
+                <div class="form-group"><label for="branchContact">Branch Contact Number</label><input type="tel" id="branchContact"></div>
+            </div>
+            <button type="submit" class="primary-btn">Add Branch</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>6. Registered ECD Centres</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Centre Name</th><th>Town / City</th><th>Director</th><th>Registration Status</th><th>Funding Status</th><th>Centre Status</th></tr></thead><tbody><tr><td colspan="6">No centres registered.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section-card">
+        <h2>7. Bookkeeping Progress</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Centre</th><th>Reporting Month</th><th>Documents Received</th><th>Bank Reconciliation</th><th>Bookkeeping Status</th></tr></thead><tbody><tr><td colspan="5">No bookkeeping activity available.</td></tr></tbody></table></div>
+        <p class="helper-text">Bookkeeping progress will be calculated from actual transactions, document submissions and reconciliation records.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>8. Centre Data Protection</h2>
+        <ul><li>Every organisation must have a unique organisation record.</li><li>Branches must be linked to the correct parent organisation.</li><li>Each centre's transactions and documents must remain separate.</li><li>Users must only access centres they are authorised to manage.</li><li>Accountants and bookkeepers must receive explicit invitations.</li><li>Removing a user's access must not delete the centre's financial records.</li><li>All sensitive changes must be recorded in an audit trail.</li></ul>
+    </section>
+
+    <footer class="page-footer">Prime Books | A product of Prime Business Hub</footer>
+</main>
+<script>
+    // Prototype only: forms do not save centre information.
+    const formMessages = {
+        centreForm: "Centre registration interface is ready. Database connection is still required.",
+        complianceForm: "Compliance information interface is ready. Database connection is still required.",
+        financialForm: "Financial settings interface is ready. Database connection is still required.",
+        bankForm: "Bank details interface is ready. Secure database connection is still required.",
+        branchForm: "Branch management interface is ready. Database connection is still required."
+    };
+    Object.keys(formMessages).forEach(function(formId) {
+        document.getElementById(formId).addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert(formMessages[formId]);
+        });
+    });
+</script>
+</body>
+</html>
