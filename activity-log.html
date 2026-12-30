@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Log | Prime Books</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .page-container { max-width: 1200px; margin: 0 auto; padding: 25px 16px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .filters input, .filters select { width: 100%; padding: 11px; border: 1px solid #d5dce5; border-radius: 6px; background: white; }
+    .table-wrapper { overflow-x: auto; background: white; border-radius: 10px; border: 1px solid #e3e8ef; }
+    table { width: 100%; border-collapse: collapse; min-width: 850px; }
+    th, td { padding: 13px; border-bottom: 1px solid #edf0f4; text-align: left; font-size: 13px; }
+    th { background: #f3f6fa; color: #24344b; }
+    .status { display: inline-block; padding: 5px 9px; border-radius: 15px; font-size: 11px; background: #e8f5ed; color: #187443; }
+    .notice { background: #eef4fb; padding: 14px; border-radius: 7px; margin: 18px 0; font-size: 13px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+    .summary-card { padding: 18px; border: 1px solid #e3e8ef; background: white; border-radius: 9px; }
+    .summary-card h3 { margin: 0 0 8px; font-size: 13px; color: #667085; }
+    .summary-card strong { font-size: 24px; color: #17365d; }
+    .action-btn { padding: 9px 14px; border: 0; border-radius: 6px; background: #087f5b; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="page-container">
+  <div class="page-header"><div><h1>Activity &amp; Audit Log</h1><p>Monitor activities and changes made within Prime Books.</p></div><button class="action-btn" onclick="exportLog()">Export Activity Log</button></div>
+  <div class="notice"><strong>Security and accountability:</strong> Activity records should identify the user, organisation, action, date and time. Audit records must be protected from unauthorised editing or deletion.</div>
+  <div class="summary-grid">
+    <div class="summary-card"><h3>Total Activities</h3><strong id="totalActivities">6</strong></div>
+    <div class="summary-card"><h3>Successful Actions</h3><strong>5</strong></div>
+    <div class="summary-card"><h3>Security Events</h3><strong>1</strong></div>
+    <div class="summary-card"><h3>Users Recorded</h3><strong>3</strong></div>
+  </div>
+  <h2 style="margin-top:30px;">Activity Records</h2>
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Search user, action or centre..." oninput="filterLogs()">
+    <select id="actionFilter" onchange="filterLogs()"><option value="">All Activities</option><option value="Login">Login</option><option value="Transaction">Transactions</option><option value="Reconciliation">Reconciliation</option><option value="Learner">Learner Records</option><option value="Document">Documents</option><option value="Permission">Permissions</option></select>
+    <input type="date" id="dateFilter" onchange="filterLogs()">
+    <select id="centreFilter" onchange="filterLogs()"><option value="">All Centres</option><option value="Zama Educare">Zama Educare</option><option value="Sample ECD Centre">Sample ECD Centre</option></select>
+  </div>
+  <div class="table-wrapper">
+    <table id="activityTable"><thead><tr><th>Date &amp; Time</th><th>User</th><th>Centre / Organisation</th><th>Activity</th><th>Description</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>30 Dec 2026, 09:15</td><td>Admin User</td><td>Zama Educare</td><td>Login</td><td>User logged into the system.</td><td><span class="status">Successful</span></td></tr>
+        <tr><td>30 Dec 2026, 09:25</td><td>Bookkeeper</td><td>Zama Educare</td><td>Transaction</td><td>Monthly expense record created.</td><td><span class="status">Successful</span></td></tr>
+        <tr><td>30 Dec 2026, 09:40</td><td>Admin User</td><td>Zama Educare</td><td>Reconciliation</td><td>Bank transaction match approved.</td><td><span class="status">Successful</span></td></tr>
+        <tr><td>30 Dec 2026, 10:00</td><td>Bookkeeper</td><td>Zama Educare</td><td>Learner</td><td>Learner fee record updated.</td><td><span class="status">Successful</span></td></tr>
+        <tr><td>30 Dec 2026, 10:20</td><td>Admin User</td><td>Sample ECD Centre</td><td>Permission</td><td>User access permission changed.</td><td><span class="status">Successful</span></td></tr>
+        <tr><td>30 Dec 2026, 10:35</td><td>Unknown User</td><td>Prime Books</td><td>Login</td><td>Unsuccessful login attempt.</td><td><span class="status" style="background:#fdecec;color:#a52828;">Failed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice"><strong>Future functionality:</strong> This page will connect to the Prime Books database. Records will be generated automatically by the system. Authorised users will be able to view only the activity permitted by their role and organisation access.</div>
+</div>
+<script>
+function filterLogs() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const action = document.getElementById("actionFilter").value;
+  const date = document.getElementById("dateFilter").value;
+  const centre = document.getElementById("centreFilter").value;
+  const rows = document.querySelectorAll("#activityTable tbody tr");
+  let visible = 0;
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    const activity = row.cells[3].innerText;
+    const rowDate = row.cells[0].innerText;
+    const rowCentre = row.cells[2].innerText;
+    const matchesSearch = text.includes(search);
+    const matchesAction = !action || activity === action;
+    const matchesCentre = !centre || rowCentre === centre;
+    const matchesDate = !date || rowDate.includes(new Date(date + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }));
+    const show = matchesSearch && matchesAction && matchesCentre && matchesDate;
+    row.style.display = show ? "" : "none";
+    if (show) visible++;
+  });
+  document.getElementById("totalActivities").innerText = visible;
+}
+function exportLog() {
+  alert("Activity log export will be available when database and export functionality are connected.");
+}
+</script>
+</body>
+</html>
