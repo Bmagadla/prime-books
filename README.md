@@ -47,6 +47,7 @@ prime-books/
 ├── centres.html
 ├── users.html
 ├── settings.html
+├── subscription.html
 ├── admin.html
 ├── transactions.html
 ├── learners.html
