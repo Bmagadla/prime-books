@@ -36,6 +36,7 @@ prime-books/
 ├── index.html
 ├── centres.html
 ├── users.html
+├── settings.html
 ├── transactions.html
 ├── learners.html
 ├── creditors.html
