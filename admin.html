@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Administration | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root { --admin-navy: #142b4a; --admin-green: #13875b; --admin-light: #f4f7fa; --admin-border: #e1e7ed; --admin-muted: #64748b; }
+        body { background: var(--admin-light); }
+        .admin-wrapper { max-width: 1400px; margin: auto; padding: 24px; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 25px; }
+        .admin-header h1 { color: var(--admin-navy); margin-bottom: 5px; }
+        .admin-label { color: var(--admin-green); font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+        .admin-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+        .admin-nav a { text-decoration: none; padding: 10px 14px; background: white; border: 1px solid var(--admin-border); border-radius: 7px; color: var(--admin-navy); font-size: 13px; }
+        .admin-nav a:hover { background: var(--admin-navy); color: white; }
+        .admin-notice { background: #fff8e7; border: 1px solid #f1d99c; padding: 14px; border-radius: 8px; margin-bottom: 22px; color: #795b16; font-size: 13px; }
+        .admin-section { margin-bottom: 30px; }
+        .admin-section h2 { color: var(--admin-navy); font-size: 19px; margin-bottom: 15px; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; }
+        .admin-card { background: white; padding: 19px; border-radius: 10px; border: 1px solid var(--admin-border); }
+        .admin-card p { color: var(--admin-muted); font-size: 13px; margin-bottom: 10px; }
+        .admin-card h3 { font-size: 27px; color: var(--admin-navy); margin: 0; }
+        .admin-card small { color: var(--admin-muted); font-size: 11px; }
+        .admin-panel { background: white; padding: 20px; border-radius: 10px; border: 1px solid var(--admin-border); margin-bottom: 18px; }
+        .admin-panel h3 { color: var(--admin-navy); margin-top: 0; font-size: 16px; }
+        .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .admin-button { background: var(--admin-green); color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .admin-button.secondary { background: var(--admin-navy); }
+        .admin-button:hover { opacity: 0.9; }
+        .admin-table-wrap { overflow-x: auto; }
+        .admin-table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        .admin-table th, .admin-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--admin-border); font-size: 13px; }
+        .admin-table th { color: var(--admin-muted); background: #f8fafc; }
+        .status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .status.active { color: #087443; background: #e3f5eb; }
+        .status.pending { color: #92620a; background: #fff2d2; }
+        .status.suspended { color: #a12626; background: #fde8e8; }
+        .admin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .admin-form input, .admin-form select { width: 100%; padding: 11px; border: 1px solid var(--admin-border); border-radius: 6px; box-sizing: border-box; }
+        .admin-footer { text-align: center; color: var(--admin-muted); font-size: 12px; padding: 25px 0; }
+        @media (max-width: 600px) { .admin-wrapper { padding: 14px; } .admin-card h3 { font-size: 23px; } }
+    </style>
+</head>
+<body>
+<div class="admin-wrapper">
+    <header class="admin-header">
+        <div><div class="admin-label">PRIME BOOKS | PLATFORM CONTROL</div><h1>Administrator Dashboard</h1><p>Manage users, centres, subscriptions and platform activity.</p></div>
+        <div><strong>Platform Administrator</strong><p><small>Administrator account interface</small></p></div>
+    </header>
+    <div class="admin-notice"><strong>Prototype notice:</strong> This dashboard currently displays sample information. Administrator authentication, live database records, account controls and report generation are not connected. Do not use it to manage real customer accounts yet.</div>
+    <nav class="admin-nav">
+        <a href="index.html">Main Dashboard</a><a href="#overview">Overview</a><a href="#users">Users</a><a href="#centres">ECD Centres</a><a href="#subscriptions">Subscriptions</a><a href="#reports">Reports</a><a href="#security">Security</a><a href="settings.html">Settings</a>
+    </nav>
+
+    <section class="admin-section" id="overview">
+        <h2>Platform Overview</h2>
+        <div class="admin-grid">
+            <div class="admin-card"><p>Registered ECD Centres</p><h3>--</h3><small>Live data pending</small></div>
+            <div class="admin-card"><p>Total Registered Users</p><h3>--</h3><small>Live data pending</small></div>
+            <div class="admin-card"><p>Active Subscriptions</p><h3>--</h3><small>Live data pending</small></div>
+            <div class="admin-card"><p>Suspended Accounts</p><h3>--</h3><small>Live data pending</small></div>
+            <div class="admin-card"><p>Monthly Subscription Revenue</p><h3>R --</h3><small>Verified payments only</small></div>
+            <div class="admin-card"><p>Pending Payments</p><h3>--</h3><small>Live data pending</small></div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="users">
+        <h2>User Management</h2>
+        <div class="admin-panel">
+            <h3>Search Registered Users</h3>
+            <div class="admin-form">
+                <input type="search" id="userSearch" placeholder="Search by name or email">
+                <select id="userRole"><option value="">All user roles</option><option>Centre Administrator</option><option>Bookkeeper</option><option>Accountant</option><option>Platform Administrator</option></select>
+                <select id="userStatus"><option value="">All account statuses</option><option>Active</option><option>Pending</option><option>Suspended</option></select>
+            </div>
+            <div class="admin-actions">
+                <button class="admin-button" onclick="showAdminNotice('Live user search will be available after database integration.')">Search Users</button>
+                <button class="admin-button secondary" onclick="showAdminNotice('User registration management will be connected to the administrator backend.')">Manage Registrations</button>
+            </div>
+        </div>
+        <div class="admin-panel">
+            <h3>Registered User Records</h3>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Centre Access</th><th>Status</th></tr></thead><tbody><tr><td>Sample User</td><td>sample@example.com</td><td>Centre Administrator</td><td>Sample Centre</td><td><span class="status active">Sample</span></td></tr></tbody></table></div>
+            <small>Illustrative record only. No real user information is displayed.</small>
+        </div>
+    </section>
+
+    <section class="admin-section" id="centres">
+        <h2>ECD Centre Management</h2>
+        <div class="admin-panel"><h3>Centre Monitoring</h3><p>Monitor registered centres, branches, assigned users, registration progress and subscription status.</p>
+            <div class="admin-actions"><button class="admin-button" onclick="showAdminNotice('The live ECD centre register will be connected to the database.')">View All Centres</button><button class="admin-button secondary" onclick="showAdminNotice('Centre registration reports will be available after backend integration.')">Centre Registration Report</button></div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="subscriptions">
+        <h2>Subscription and Revenue Management</h2>
+        <div class="admin-grid">
+            <div class="admin-card"><p>Active Plans</p><h3>--</h3><small>Live subscription records pending</small></div>
+            <div class="admin-card"><p>Overdue Accounts</p><h3>--</h3><small>Payment verification pending</small></div>
+            <div class="admin-card"><p>Grace Period Accounts</p><h3>--</h3><small>Five calendar day policy</small></div>
+            <div class="admin-card"><p>Cancelled Subscriptions</p><h3>--</h3><small>Live data pending</small></div>
+        </div>
+        <div class="admin-panel">
+            <h3>Subscription Administration</h3><p>Monitor payment status, subscription history, grace periods and account access.</p>
+            <p><strong>Prime Books payment policy:</strong> Subscribers receive a five-calendar-day grace period after a failed or overdue payment. After the grace period, restricted financial actions must be suspended if payment has not been verified. Read/export and billing access must remain available.</p>
+            <div class="admin-actions"><button class="admin-button" onclick="showAdminNotice('Subscription records will be connected to verified billing data.')">View Subscriptions</button><button class="admin-button secondary" onclick="showAdminNotice('Payment history will be available after payment gateway integration.')">Payment History</button></div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="reports">
+        <h2>Platform Reports</h2>
+        <div class="admin-panel">
+            <h3>Generate Administrator Reports</h3>
+            <div class="admin-form">
+                <select id="reportType"><option value="">Select report type</option><option>User Registration Report</option><option>Active Users Report</option><option>User Activity Report</option><option>ECD Centre Growth Report</option><option>Subscription Report</option><option>Revenue Report</option><option>Failed Payments Report</option><option>Suspended Accounts Report</option><option>Security and Audit Report</option></select>
+                <select id="reportPeriod"><option value="">Select reporting period</option><option>This Month</option><option>Previous Month</option><option>Last 3 Months</option><option>Last 6 Months</option><option>This Year</option><option>Custom Period</option></select>
+                <input type="date" id="reportStart" aria-label="Report start date"><input type="date" id="reportEnd" aria-label="Report end date">
+            </div>
+            <div class="admin-actions"><button class="admin-button" onclick="generateAdminReport()">Generate Report</button><button class="admin-button secondary" onclick="showAdminNotice('PDF report export will be connected after backend development.')">Export PDF</button><button class="admin-button secondary" onclick="showAdminNotice('Excel report export will be connected after backend development.')">Export Excel</button></div>
+            <div id="reportMessage" style="margin-top:15px;"></div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="security">
+        <h2>Security and Audit Monitoring</h2>
+        <div class="admin-panel">
+            <h3>Platform Security Controls</h3>
+            <ul><li>Monitor failed login attempts.</li><li>Record administrator login sessions.</li><li>Track user permission changes.</li><li>Record account suspensions and restorations.</li><li>Track access to sensitive centre records.</li><li>Maintain a permanent audit history of financial changes.</li><li>Monitor unusual account activity.</li><li>Enforce secure access between different ECD organisations.</li></ul>
+            <p>Sensitive financial and learner information must only be accessible to authorised users. Administrator access must also be logged and controlled.</p>
+            <button class="admin-button" onclick="showAdminNotice('Security logs will be available after secure authentication and database integration.')">View Audit Logs</button>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Administrator Account</h2>
+        <div class="admin-panel"><h3>Account Controls</h3><p>Manage your platform administrator profile and security settings.</p>
+            <div class="admin-actions"><button class="admin-button secondary" onclick="showAdminNotice('Administrator profile settings are not connected yet.')">Profile Settings</button><button class="admin-button" onclick="showAdminNotice('Secure administrator logout will be implemented with authentication.')">Logout</button></div>
+        </div>
+    </section>
+
+    <footer class="admin-footer">Prime Books | A product of Prime Business Hub<br>Platform Administration Interface</footer>
+</div>
+<script>
+    function showAdminNotice(message) { alert(message); }
+    function generateAdminReport() {
+        const reportType = document.getElementById("reportType").value;
+        const reportPeriod = document.getElementById("reportPeriod").value;
+        const message = document.getElementById("reportMessage");
+        if (!reportType) { message.textContent = "Please select a report type."; return; }
+        if (!reportPeriod) { message.textContent = "Please select a reporting period."; return; }
+        message.textContent = "Report configuration received. Live report generation will become available after database integration. No actual report has been generated.";
+    }
+</script>
+</body>
+</html>
