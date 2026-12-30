@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root { --navy: #142b4a; --green: #13875b; --light: #f4f7fa; --border: #e1e7ed; }
+        body { background: var(--light); padding: 25px 15px; }
+        .register-wrapper { max-width: 760px; margin: auto; }
+        .register-header { text-align: center; margin-bottom: 25px; }
+        .register-header h1 { color: var(--navy); font-size: 30px; margin-bottom: 5px; }
+        .register-header span { color: var(--green); }
+        .register-header p { color: #64748b; font-size: 13px; }
+        .register-card { background: white; padding: 28px; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 30px rgba(20,43,74,.05); }
+        .register-card h2 { color: var(--navy); font-size: 19px; margin: 25px 0 15px; }
+        .register-card h2:first-child { margin-top: 0; }
+        .section-description { color: #64748b; font-size: 12px; margin-top: -8px; margin-bottom: 16px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { display: block; color: var(--navy); font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+        input, select, textarea { width: 100%; box-sizing: border-box; padding: 11px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; background: white; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green); }
+        .help-text, .password-help { display: block; color: #64748b; font-size: 11px; margin-top: 5px; }
+        .terms { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; color: #475569; margin: 18px 0; }
+        .terms input { width: auto; margin-top: 2px; }
+        .register-button { width: 100%; padding: 13px; background: var(--green); color: white; border: none; border-radius: 7px; font-weight: 600; font-size: 15px; cursor: pointer; }
+        .register-button:hover { opacity: .92; }
+        .prototype-notice { background: #fff8e7; border: 1px solid #f1d99c; color: #795b16; border-radius: 7px; padding: 12px; margin-top: 20px; font-size: 12px; }
+        .login-link { text-align: center; margin-top: 20px; font-size: 13px; }
+        .login-link a { color: var(--green); font-weight: 600; text-decoration: none; }
+        #registerMessage { font-size: 13px; margin-top: 15px; color: var(--navy); }
+        .register-footer { text-align: center; color: #64748b; font-size: 11px; margin-top: 20px; }
+        @media(max-width: 550px) { .form-grid { grid-template-columns: 1fr; } .register-card { padding: 20px; } }
+    </style>
+</head>
+<body>
+<div class="register-wrapper">
+    <header class="register-header">
+        <h1>Prime <span>Books</span></h1>
+        <p>SMART BOOKKEEPING. CLEARER FINANCES.</p>
+        <small>A product of Prime Business Hub</small>
+    </header>
+
+    <main class="register-card">
+        <h2>Create Your Centre Account</h2>
+        <p class="section-description">Register your ECD organisation and create its first administrator account.</p>
+
+        <form id="registrationForm">
+            <h2>1. Organisation Information</h2>
+            <div class="form-grid">
+                <div class="form-group full"><label for="centreName">ECD Centre Name *</label><input type="text" id="centreName" placeholder="Enter registered or operating centre name" required></div>
+                <div class="form-group"><label for="organisationType">Organisation Type *</label><select id="organisationType" required><option value="">Select type</option><option value="NPO">Non-Profit Organisation</option><option value="Company">Registered Company</option><option value="Sole Proprietor">Sole Proprietor</option><option value="Other">Other</option></select></div>
+                <div class="form-group"><label for="registrationNumber">NPO / CIPC Number</label><input type="text" id="registrationNumber" placeholder="Enter if applicable"><small class="help-text">Optional where not applicable.</small></div>
+                <div class="form-group full"><label for="centreAddress">Physical Address *</label><textarea id="centreAddress" rows="3" placeholder="Street, suburb, town and province" required></textarea></div>
+                <div class="form-group"><label for="centreProvince">Province *</label><select id="centreProvince" required><option value="">Select province</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option></select></div>
+                <div class="form-group"><label for="centrePhone">Centre Contact Number *</label><input type="tel" id="centrePhone" placeholder="e.g. 021 000 0000" required></div>
+                <div class="form-group"><label for="centreEmail">Centre Email Address</label><input type="email" id="centreEmail" placeholder="Centre email address"></div>
+                <div class="form-group"><label for="financialYear">Financial Year End *</label><select id="financialYear" required><option value="">Select month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+            </div>
+
+            <h2>2. Centre Director / Principal</h2>
+            <div class="form-grid">
+                <div class="form-group"><label for="directorName">Full Name *</label><input type="text" id="directorName" placeholder="Director's full name" required></div>
+                <div class="form-group"><label for="directorPhone">Contact Number *</label><input type="tel" id="directorPhone" placeholder="Director's phone number" required></div>
+                <div class="form-group full"><label for="directorEmail">Email Address *</label><input type="email" id="directorEmail" placeholder="Director's email" required></div>
+            </div>
+
+            <h2>3. First Administrator Account</h2>
+            <p class="section-description">This person will initially manage the centre's Prime Books account.</p>
+            <div class="form-grid">
+                <div class="form-group"><label for="adminName">Administrator Full Name *</label><input type="text" id="adminName" required></div>
+                <div class="form-group"><label for="adminEmail">Login Email Address *</label><input type="email" id="adminEmail" placeholder="Enter login email" required></div>
+                <div class="form-group"><label for="adminPassword">Create Password *</label><input type="password" id="adminPassword" minlength="12" autocomplete="new-password" required><small class="password-help">Use at least 12 characters.</small></div>
+                <div class="form-group"><label for="confirmPassword">Confirm Password *</label><input type="password" id="confirmPassword" minlength="12" autocomplete="new-password" required></div>
+            </div>
+
+            <h2>4. Account Declaration</h2>
+            <label class="terms"><input type="checkbox" id="termsAccepted" required><span>I confirm that I am authorised to submit this organisation's registration information and agree to the applicable Terms of Service and Privacy Policy.</span></label>
+            <button type="submit" class="register-button">Submit Registration</button>
+            <div id="registerMessage" role="status"></div>
+        </form>
+
+        <div class="prototype-notice"><strong>Development notice:</strong> This is a registration interface prototype only. It does not create accounts, transmit information or store passwords. Do not enter real personal or organisational information until secure registration is implemented.</div>
+        <div class="login-link">Already registered? <a href="login.html">Sign in here</a></div>
+    </main>
+
+    <footer class="register-footer">Prime Books | A product of Prime Business Hub</footer>
+</div>
+<script>
+    const registrationForm = document.getElementById("registrationForm");
+    registrationForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const password = document.getElementById("adminPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("registerMessage");
+        if (password !== confirmPassword) {
+            message.textContent = "The passwords do not match. Please check and try again.";
+            return;
+        }
+        message.textContent = "Your form has passed the basic checks. Registration is not connected yet, so no account has been created and no information has been saved or transmitted.";
+        document.getElementById("adminPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+    });
+</script>
+</body>
+</html>
