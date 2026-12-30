@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creditors Management | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .creditors-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 6px;
+        }
+
+        .back-link {
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .prototype-notice {
+            background: #eaf3ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            margin-bottom: 24px;
+            border-radius: 6px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin: 0 0 10px;
+        }
+
+        .summary-card h2 {
+            color: #12304a;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .section-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .section-card h2 {
+            color: #12304a;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+        }
+
+        .primary-btn {
+            background: #087f5b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .primary-btn:hover {
+            background: #066b4d;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #946200;
+        }
+
+        .status-paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-overdue {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .helper-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .creditors-page {
+                padding: 14px;
+            }
+
+            .section-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="creditors-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Creditors Management</h1>
+            <p>Manage suppliers, invoices and outstanding payments.</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <div class="prototype-notice">
+        <strong>Prototype notice:</strong>
+        This page demonstrates the planned creditors management features.
+        Records are not yet saved to a secure database. Use fictional
+        information during development.
+    </div>
+
+    <!-- CREDITOR SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Suppliers</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Outstanding</p>
+            <h2>R0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Overdue Invoices</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Payments This Month</p>
+            <h2>R0.00</h2>
+        </div>
+
+    </section>
+
+    <!-- SUPPLIER REGISTRATION -->
+
+    <section class="section-card">
+
+        <h2>1. Register a Supplier</h2>
+
+        <form id="supplierForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="supplierName">Supplier / Business Name *</label>
+                    <input type="text" id="supplierName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierContact">Contact Person</label>
+                    <input type="text" id="supplierContact">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierPhone">Contact Number *</label>
+                    <input type="tel" id="supplierPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierEmail">Email Address</label>
+                    <input type="email" id="supplierEmail">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierAddress">Business Address</label>
+                    <input type="text" id="supplierAddress">
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierType">Supplier Category *</label>
+                    <select id="supplierType" required>
+                        <option value="">Select category</option>
+                        <option>Food and Groceries</option>
+                        <option>Educational Materials</option>
+                        <option>Cleaning Supplies</option>
+                        <option>Utilities</option>
+                        <option>Rent / Property</option>
+                        <option>Transport</option>
+                        <option>Maintenance</option>
+                        <option>Stationery</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="supplierReference">Supplier Account Number</label>
+                    <input type="text" id="supplierReference">
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Register Supplier
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- RECORD INVOICE -->
+
+    <section class="section-card">
+
+        <h2>2. Record a Supplier Invoice</h2>
+
+        <form id="invoiceForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="invoiceSupplier">Supplier *</label>
+                    <select id="invoiceSupplier" required>
+                        <option value="">Select supplier</option>
+                    </select>
+                    <p class="helper-text">
+                        Registered suppliers will appear here once the
+                        database is connected.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceNumber">Invoice Number *</label>
+                    <input type="text" id="invoiceNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceDate">Invoice Date *</label>
+                    <input type="date" id="invoiceDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceDueDate">Payment Due Date *</label>
+                    <input type="date" id="invoiceDueDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceAmount">Invoice Amount (R) *</label>
+                    <input type="number" id="invoiceAmount"
+                           min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceCategory">Expense Category *</label>
+                    <select id="invoiceCategory" required>
+                        <option value="">Select category</option>
+                        <option>Food and Groceries</option>
+                        <option>Educational Materials</option>
+                        <option>Cleaning Supplies</option>
+                        <option>Rent</option>
+                        <option>Utilities</option>
+                        <option>Transport</option>
+                        <option>Maintenance</option>
+                        <option>Administration</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceAttachment">Upload Invoice</label>
+                    <input type="file" id="invoiceAttachment"
+                           accept=".pdf,.jpg,.jpeg,.png">
+                    <p class="helper-text">
+                        PDF and image support planned for the secure
+                        document storage feature.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoiceNotes">Description / Notes</label>
+                    <textarea id="invoiceNotes"
+                              placeholder="Enter invoice details"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Record Invoice
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- RECORD PAYMENT -->
+
+    <section class="section-card">
+
+        <h2>3. Record Creditor Payment</h2>
+
+        <form id="paymentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="paymentSupplier">Supplier *</label>
+                    <select id="paymentSupplier" required>
+                        <option value="">Select supplier</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentInvoice">Invoice Number *</label>
+                    <input type="text" id="paymentInvoice" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentDate">Payment Date *</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentAmount">Amount Paid (R) *</label>
+                    <input type="number" id="paymentAmount"
+                           min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select method</option>
+                        <option>Bank Transfer</option>
+                        <option>Cash</option>
+                        <option>Card</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentReference">Payment Reference</label>
+                    <input type="text" id="paymentReference">
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentProof">Upload Proof of Payment</label>
+                    <input type="file" id="paymentProof"
+                           accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Record Payment
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- SUPPLIER REGISTER -->
+
+    <section class="section-card">
+
+        <h2>4. Supplier Register</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Category</th>
+                        <th>Contact Number</th>
+                        <th>Account Number</th>
+                        <th>Outstanding Balance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="5">No supplier records available.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- INVOICE REGISTER -->
+
+    <section class="section-card">
+
+        <h2>5. Invoice and Outstanding Payments</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Supplier</th>
+                        <th>Invoice Date</th>
+                        <th>Due Date</th>
+                        <th>Invoice Amount</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="8">No invoices recorded.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- CREDITOR AGEING -->
+
+    <section class="section-card">
+
+        <h2>6. Creditor Ageing Report</h2>
+
+        <p>
+            This report will help ECD centres identify how long
+            supplier invoices have remained unpaid.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Current</th>
+                        <th>1–30 Days</th>
+                        <th>31–60 Days</th>
+                        <th>61–90 Days</th>
+                        <th>90+ Days</th>
+                        <th>Total Due</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="7">No outstanding balances available.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- STATEMENTS AND REPORTS -->
+
+    <section class="section-card">
+
+        <h2>7. Creditor Statements and Reports</h2>
+
+        <p>Planned reporting features:</p>
+
+        <ul>
+            <li>Individual supplier account statements.</li>
+            <li>Outstanding invoice reports.</li>
+            <li>Supplier payment history.</li>
+            <li>Monthly creditor summary.</li>
+            <li>Creditor ageing report.</li>
+            <li>Downloadable PDF and Excel reports.</li>
+        </ul>
+
+        <p class="helper-text">
+            Report generation and downloads will be activated when
+            the accounting and database features are developed.
+        </p>
+
+    </section>
+
+    <footer class="page-footer">
+        Prime Books | A product of Prime Business Hub
+    </footer>
+
+</main>
+
+<script>
+    // Prototype only: forms do not save information.
+    document.getElementById("supplierForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Supplier registration interface is ready. Database connection is still required.");
+    });
+
+    document.getElementById("invoiceForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Invoice capture interface is ready. Database connection is still required.");
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Payment capture interface is ready. Database connection is still required.");
+    });
+</script>
+
+</body>
+</html>
