@@ -33,7 +33,12 @@ Features will be developed and tested in stages. Planned functionality is not ne
 
 ```text
 prime-books/
-├── App.js
+├── index.html
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 └── README.md
 ```
 
