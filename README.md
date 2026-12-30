@@ -42,6 +42,7 @@ prime-books/
 ├── support.html
 ├── about.html
 ├── register.html
+├── privacy.html
 ├── centres.html
 ├── users.html
 ├── settings.html
