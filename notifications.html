@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root { --navy: #142b4a; --green: #13875b; --light: #f4f7fa; --border: #e1e7ed; --muted: #64748b; }
+        body { background: var(--light); }
+        .notification-wrapper { max-width: 1150px; margin: auto; padding: 24px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .page-header h1 { color: var(--navy); margin-bottom: 5px; }
+        .page-header p { color: var(--muted); font-size: 13px; }
+        .notification-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        .notification-nav a { background: white; border: 1px solid var(--border); border-radius: 7px; padding: 10px 13px; color: var(--navy); text-decoration: none; font-size: 12px; }
+        .notification-nav a:hover { background: var(--navy); color: white; }
+        .prototype-notice { background: #fff8e7; border: 1px solid #f1d99c; color: #795b16; border-radius: 8px; padding: 13px; font-size: 12px; margin-bottom: 22px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 25px; }
+        .summary-card, .notification-panel { background: white; border: 1px solid var(--border); border-radius: 10px; }
+        .summary-card { padding: 17px; }
+        .summary-card p { color: var(--muted); font-size: 12px; }
+        .summary-card h2 { color: var(--navy); font-size: 25px; margin: 8px 0 0; }
+        .notification-panel { padding: 20px; margin-bottom: 20px; }
+        .notification-panel h2 { color: var(--navy); font-size: 18px; margin-top: 0; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .filter-row input, .filter-row select { padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+        .filter-row input { flex: 1; min-width: 180px; }
+        .notification-item { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--border); }
+        .notification-item:last-child { border-bottom: none; }
+        .notification-item.unread { background: #f8fbff; }
+        .notification-item.hidden { display: none; }
+        .notification-content { flex: 1; }
+        .notification-content h3 { color: var(--navy); font-size: 14px; margin: 0 0 6px; }
+        .notification-content p { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 7px; }
+        .notification-date { font-size: 11px; color: var(--muted); }
+        .notification-tag { display: inline-block; font-size: 10px; padding: 4px 8px; border-radius: 20px; margin-bottom: 7px; font-weight: 600; }
+        .tag-payment { background: #fff2d2; color: #92620a; }
+        .tag-financial { background: #e6f0ff; color: #2456a6; }
+        .tag-security { background: #fde8e8; color: #a12626; }
+        .tag-document { background: #e3f5eb; color: #087443; }
+        .notification-actions { display: flex; flex-direction: column; gap: 7px; }
+        .small-button { border: none; background: var(--navy); color: white; padding: 7px 10px; border-radius: 5px; font-size: 11px; cursor: pointer; }
+        .small-button.secondary { background: #e9eef3; color: var(--navy); }
+        .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .setting-option { border: 1px solid var(--border); border-radius: 7px; padding: 13px; }
+        .setting-option label { color: var(--navy); font-size: 12px; font-weight: 600; }
+        .setting-option p { color: var(--muted); font-size: 11px; }
+        .setting-option input { margin-right: 7px; }
+        .primary-button, .secondary-button { color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .primary-button { background: var(--green); }
+        .secondary-button { background: var(--navy); }
+        .empty-state { color: var(--muted); font-size: 13px; text-align: center; padding: 25px; }
+        .page-footer { text-align: center; padding: 25px; color: var(--muted); font-size: 12px; }
+        @media(max-width: 600px) { .notification-wrapper { padding: 14px; } .notification-item { flex-direction: column; } .notification-actions { flex-direction: row; } .notification-panel { padding: 15px; } }
+    </style>
+</head>
+<body>
+<div class="notification-wrapper">
+    <header class="page-header"><div><h1>Notifications</h1><p>Keep track of important Prime Books activities and reminders.</p></div></header>
+    <nav class="notification-nav">
+        <a href="index.html">Dashboard</a><a href="transactions.html">Transactions</a><a href="learners.html">Learners</a><a href="creditors.html">Creditors</a><a href="funding.html">Funding</a><a href="documents.html">Documents</a><a href="profile.html">My Profile</a><a href="settings.html">Settings</a>
+    </nav>
+    <div class="prototype-notice"><strong>Prototype notice:</strong> The notifications displayed below are examples only. Real alerts, automatic reminders, email delivery and WhatsApp notifications require backend integration.</div>
+
+    <section class="summary-grid">
+        <div class="summary-card"><p>Total Notifications</p><h2 id="totalCount">8</h2></div>
+        <div class="summary-card"><p>Unread Notifications</p><h2 id="unreadCount">8</h2></div>
+        <div class="summary-card"><p>Payment Alerts</p><h2>2</h2></div>
+        <div class="summary-card"><p>Financial and Document Alerts</p><h2>4</h2></div>
+    </section>
+
+    <section class="notification-panel">
+        <h2>Notification Centre</h2>
+        <div class="filter-row">
+            <input type="search" id="notificationSearch" placeholder="Search notifications...">
+            <select id="categoryFilter"><option value="">All Categories</option><option value="payment">Payments</option><option value="financial">Financial</option><option value="document">Documents</option><option value="security">Security</option></select>
+            <select id="readFilter"><option value="">All Notifications</option><option value="unread">Unread</option><option value="read">Read</option></select>
+        </div>
+        <div id="notificationList">
+            <article class="notification-item unread" data-category="payment" data-read="unread"><div class="notification-content"><span class="notification-tag tag-payment">PAYMENT</span><h3>Subscription Payment Reminder</h3><p>A subscription payment is due. Subscribers should resolve overdue payments within the five-calendar-day grace period.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="payment" data-read="unread"><div class="notification-content"><span class="notification-tag tag-payment">PAYMENT</span><h3>Unpaid Learner Fees</h3><p>Some learner accounts may have outstanding fee balances. Review the debtor register and follow up with guardians.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="financial" data-read="unread"><div class="notification-content"><span class="notification-tag tag-financial">FINANCIAL</span><h3>Bank Reconciliation Requires Attention</h3><p>Unmatched bank statement transactions require authorised review before the reconciliation can be completed.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="document" data-read="unread"><div class="notification-content"><span class="notification-tag tag-document">DOCUMENT</span><h3>Missing Supporting Documents</h3><p>Some transactions may require supporting invoices, receipts or proof of payment.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="financial" data-read="unread"><div class="notification-content"><span class="notification-tag tag-financial">FINANCIAL</span><h3>Creditor Payment Due</h3><p>A supplier invoice may be approaching its due date. Review the creditor register.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="document" data-read="unread"><div class="notification-content"><span class="notification-tag tag-document">DOCUMENT</span><h3>Funding Report Reminder</h3><p>Check upcoming funding reporting deadlines and ensure that expenditure is supported by the required documents.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="financial" data-read="unread"><div class="notification-content"><span class="notification-tag tag-financial">FINANCIAL</span><h3>Monthly Bookkeeping Reminder</h3><p>Review monthly transactions, bank reconciliation, debtor balances and creditor balances before finalising the monthly reports.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+            <article class="notification-item unread" data-category="security" data-read="unread"><div class="notification-content"><span class="notification-tag tag-security">SECURITY</span><h3>Account Security Reminder</h3><p>Review authorised users and ensure that former staff no longer have access to centre financial records.</p><span class="notification-date">Sample notification</span></div><div class="notification-actions"><button class="small-button mark-read">Mark as Read</button><button class="small-button secondary dismiss">Dismiss</button></div></article>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>No notifications match your selected filters.</div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;"><button class="primary-button" id="markAllRead">Mark All as Read</button><button class="secondary-button" id="clearRead">Dismiss Read Notifications</button></div>
+    </section>
+
+    <section class="notification-panel">
+        <h2>Notification Preferences</h2><p>Select which notification categories you want to receive.</p>
+        <form id="notificationSettings"><div class="settings-grid">
+            <div class="setting-option"><label><input type="checkbox" checked> Subscription and Billing</label><p>Payment reminders, overdue accounts and subscription updates.</p></div>
+            <div class="setting-option"><label><input type="checkbox" checked> Learner Payments</label><p>Outstanding fees and payment allocation updates.</p></div>
+            <div class="setting-option"><label><input type="checkbox" checked> Financial Activities</label><p>Bank reconciliation and monthly bookkeeping reminders.</p></div>
+            <div class="setting-option"><label><input type="checkbox" checked> Documents and Funding</label><p>Missing documents and funding reporting reminders.</p></div>
+            <div class="setting-option"><label><input type="checkbox" checked> Security Alerts</label><p>Login activity and account permission alerts.</p></div>
+        </div><div style="margin-top:18px;"><button type="submit" class="primary-button">Save Preferences</button></div></form>
+    </section>
+
+    <section class="notification-panel">
+        <h2>Notification Delivery Channels</h2>
+        <div class="settings-grid">
+            <div class="setting-option"><strong>Email Notifications</strong><p>Automatic email alerts and payment reminders.</p><span class="notification-tag tag-document">Planned</span></div>
+            <div class="setting-option"><strong>In-App Notifications</strong><p>Alerts displayed inside the Prime Books dashboard.</p><span class="notification-tag tag-document">Planned</span></div>
+            <div class="setting-option"><strong>WhatsApp Notifications</strong><p>Optional reminders through an approved WhatsApp service.</p><span class="notification-tag tag-payment">Future Feature</span></div>
+        </div>
+    </section>
+    <footer class="page-footer">Prime Books | A product of Prime Business Hub</footer>
+</div>
+<script>
+    const notificationList = document.getElementById("notificationList");
+    const searchInput = document.getElementById("notificationSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const readFilter = document.getElementById("readFilter");
+    const emptyState = document.getElementById("emptyState");
+
+    function updateCounts() {
+        const items = [...notificationList.querySelectorAll(".notification-item")];
+        const unread = items.filter(item => item.dataset.read === "unread").length;
+        document.getElementById("totalCount").textContent = items.length;
+        document.getElementById("unreadCount").textContent = unread;
+    }
+
+    function filterNotifications() {
+        const search = searchInput.value.toLowerCase();
+        const category = categoryFilter.value;
+        const readStatus = readFilter.value;
+        let visibleCount = 0;
+        notificationList.querySelectorAll(".notification-item").forEach(item => {
+            const matchesSearch = item.textContent.toLowerCase().includes(search);
+            const matchesCategory = !category || item.dataset.category === category;
+            const matchesRead = !readStatus || item.dataset.read === readStatus;
+            const visible = matchesSearch && matchesCategory && matchesRead;
+            item.classList.toggle("hidden", !visible);
+            if (visible) visibleCount++;
+        });
+        emptyState.hidden = visibleCount !== 0;
+    }
+
+    notificationList.addEventListener("click", function(event) {
+        const item = event.target.closest(".notification-item");
+        if (!item) return;
+        if (event.target.classList.contains("mark-read")) {
+            item.dataset.read = "read";
+            item.classList.remove("unread");
+            event.target.textContent = "Read";
+            event.target.disabled = true;
+        }
+        if (event.target.classList.contains("dismiss")) item.remove();
+        updateCounts();
+        filterNotifications();
+    });
+
+    searchInput.addEventListener("input", filterNotifications);
+    categoryFilter.addEventListener("change", filterNotifications);
+    readFilter.addEventListener("change", filterNotifications);
+
+    document.getElementById("markAllRead").addEventListener("click", function() {
+        notificationList.querySelectorAll(".notification-item").forEach(item => {
+            item.dataset.read = "read";
+            item.classList.remove("unread");
+            const button = item.querySelector(".mark-read");
+            if (button) { button.textContent = "Read"; button.disabled = true; }
+        });
+        updateCounts();
+        filterNotifications();
+    });
+
+    document.getElementById("clearRead").addEventListener("click", function() {
+        notificationList.querySelectorAll('.notification-item[data-read="read"]').forEach(item => item.remove());
+        updateCounts();
+        filterNotifications();
+    });
+
+    document.getElementById("notificationSettings").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Notification preferences are not saved yet. Database integration is pending.");
+    });
+
+    updateCounts();
+</script>
+</body>
+</html>
