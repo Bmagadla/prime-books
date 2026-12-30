@@ -49,6 +49,7 @@ prime-books/
 ├── settings.html
 ├── subscription.html
 ├── admin.html
+├── staff-dashboard.html
 ├── transactions.html
 ├── learners.html
 ├── creditors.html
