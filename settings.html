@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .settings-page { max-width: 1200px; margin: auto; padding: 24px; }
+        .page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .back-link { color: #087f5b; text-decoration: none; font-weight: 600; }
+        .notice { background: #eaf3ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin-bottom: 24px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .summary-card, .section-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+        .summary-card p { color: #64748b; margin: 0 0 8px; }
+        .summary-card h2 { color: #12304a; margin: 0; font-size: 23px; }
+        .section-card h2 { color: #12304a; margin-top: 0; margin-bottom: 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group label { font-weight: 600; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .primary-btn { background: #087f5b; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 18px; }
+        .secondary-btn { background: #e2e8f0; color: #12304a; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; min-width: 650px; border-collapse: collapse; }
+        th, td { padding: 13px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        th { background: #f1f5f9; color: #334155; }
+        .status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .active { background: #dcfce7; color: #166534; }
+        .pending { background: #fff4d6; color: #946200; }
+        .suspended { background: #fee2e2; color: #991b1b; }
+        .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .plan-card { border: 1px solid #e2e8f0; border-radius: 9px; padding: 20px; background: #f8fafc; }
+        .plan-card h3 { color: #12304a; margin-top: 0; }
+        .plan-price { font-size: 25px; font-weight: 700; color: #087f5b; }
+        .plan-card ul { padding-left: 20px; line-height: 1.8; }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+        .setting-row:last-child { border-bottom: none; }
+        .setting-row label { font-weight: 600; color: #334155; }
+        .helper-text { color: #64748b; font-size: 13px; }
+        footer { text-align: center; color: #64748b; padding: 20px; font-size: 13px; }
+        @media (max-width: 600px) { .settings-page { padding: 14px; } .section-card { padding: 16px; } .setting-row { align-items: flex-start; flex-direction: column; } }
+    </style>
+</head>
+<body>
+<main class="settings-page">
+    <div class="page-heading"><div><h1>Settings</h1><p>Manage your organisation, financial preferences and subscription.</p></div><a href="index.html" class="back-link">← Back to Dashboard</a></div>
+    <div class="notice"><strong>Prototype notice:</strong> These settings are demonstration interfaces. Changes are not saved, subscriptions are not charged and payment verification is not connected. Use fictional information during development.</div>
+
+    <section class="summary-grid">
+        <div class="summary-card"><p>Subscription Plan</p><h2>Not Selected</h2></div><div class="summary-card"><p>Subscription Status</p><h2>Not Active</h2></div><div class="summary-card"><p>Billing Amount</p><h2>R0.00</h2></div><div class="summary-card"><p>Next Renewal</p><h2>Not Available</h2></div>
+    </section>
+
+    <section class="section-card">
+        <h2>1. Organisation Profile</h2>
+        <form id="organisationForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="businessName">Organisation Name *</label><input type="text" id="businessName" required></div>
+                <div class="form-group"><label for="registrationNumber">Registration Number</label><input type="text" id="registrationNumber"></div>
+                <div class="form-group"><label for="businessEmail">Business Email *</label><input type="email" id="businessEmail" required></div>
+                <div class="form-group"><label for="businessPhone">Contact Number *</label><input type="tel" id="businessPhone" required></div>
+                <div class="form-group"><label for="businessAddress">Physical Address</label><input type="text" id="businessAddress"></div>
+                <div class="form-group"><label for="businessCity">Town / City</label><input type="text" id="businessCity"></div>
+                <div class="form-group"><label for="businessProvince">Province</label><select id="businessProvince"><option value="">Select province</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option></select></div>
+            </div>
+            <div class="form-group" style="margin-top:16px;"><label for="businessLogo">Organisation Logo</label><input type="file" id="businessLogo" accept="image/*"><p class="helper-text">Logo upload will require secure file storage in the live application.</p></div>
+            <button type="submit" class="primary-btn">Save Organisation Profile</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>2. Financial Preferences</h2>
+        <form id="financialSettingsForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="financialYear">Financial Year Starts</label><select id="financialYear"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+                <div class="form-group"><label for="currency">Currency</label><select id="currency"><option value="ZAR">South African Rand (ZAR)</option></select></div>
+                <div class="form-group"><label for="accountingMethod">Accounting Method</label><select id="accountingMethod"><option>Accrual Basis</option><option>Cash Basis</option></select></div>
+                <div class="form-group"><label for="dateFormat">Date Format</label><select id="dateFormat"><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div>
+            </div>
+            <button type="submit" class="primary-btn">Save Financial Preferences</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>3. Prime Books Subscription Plans</h2>
+        <p>The following are proposed introductory prices. Final prices and plan limits will be confirmed before launch.</p>
+        <div class="plan-grid">
+            <div class="plan-card"><h3>ECD Centre Starter</h3><div class="plan-price">R99</div><p>Per user / month</p><ul><li>Centre bookkeeping</li><li>Income and expense records</li><li>Learner debtor tracking</li><li>Basic financial reports</li><li>Document management</li></ul><button type="button" class="secondary-btn" onclick="selectPlan('ECD Centre Starter')">Select Plan</button></div>
+            <div class="plan-card"><h3>ECD Centre Professional</h3><div class="plan-price">R149</div><p>Per user / month</p><ul><li>Everything in Starter</li><li>Bank reconciliation</li><li>Funding utilisation tracking</li><li>Creditor management</li><li>Advanced reports</li></ul><button type="button" class="secondary-btn" onclick="selectPlan('ECD Centre Professional')">Select Plan</button></div>
+            <div class="plan-card"><h3>Accountant / Bookkeeper</h3><div class="plan-price">R249</div><p>Proposed monthly starting price</p><ul><li>Manage multiple authorised centres</li><li>Centralised client dashboard</li><li>Client bookkeeping progress</li><li>Centre-specific permissions</li><li>Professional reporting tools</li></ul><button type="button" class="secondary-btn" onclick="selectPlan('Accountant / Bookkeeper')">Select Plan</button></div>
+        </div>
+        <p class="helper-text">Pricing, user limits, centre limits and included features will need to be finalised before subscriptions are activated.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>4. Subscription and Payment Status</h2>
+        <div class="form-grid">
+            <div class="form-group"><label for="subscriptionStatus">Subscription Status</label><select id="subscriptionStatus"><option>Not Active</option><option>Active</option><option>Payment Pending</option><option>Overdue</option><option>Grace Period</option><option>Suspended</option><option>Cancelled</option></select></div>
+            <div class="form-group"><label for="billingCycle">Billing Cycle</label><select id="billingCycle"><option>Monthly</option><option>Annually</option></select></div>
+            <div class="form-group"><label for="nextPayment">Next Payment Date</label><input type="date" id="nextPayment"></div>
+            <div class="form-group"><label for="paymentMethod">Payment Method</label><select id="paymentMethod"><option value="">Select payment method</option><option>Card Payment</option><option>Instant EFT</option><option>Bank Transfer</option></select></div>
+        </div>
+        <button type="button" class="primary-btn" onclick="showNotice('Subscription management requires a payment gateway and verified billing system.')">Manage Subscription</button>
+    </section>
+
+    <section class="section-card">
+        <h2>5. Payment Grace Period Policy</h2>
+        <p>Prime Books will provide a five-calendar-day grace period after a failed or overdue subscription payment.</p>
+        <div class="setting-row"><div><label>Grace Period</label><p class="helper-text">Five calendar days after payment becomes overdue.</p></div><strong>5 Days</strong></div>
+        <div class="setting-row"><div><label>Payment Notifications</label><p class="helper-text">Notify subscribers about failed and overdue payments.</p></div><strong>Required</strong></div>
+        <div class="setting-row"><div><label>During Grace Period</label><p class="helper-text">Allow payment resolution and send reminders.</p></div><strong>Access Continues</strong></div>
+        <div class="setting-row"><div><label>After Five Days Without Verified Payment</label><p class="helper-text">Suspend new financial transactions and restricted actions.</p></div><strong>Restricted Access</strong></div>
+        <div class="setting-row"><div><label>Data Retention</label><p class="helper-text">Preserve existing financial records and documents.</p></div><strong>Preserved</strong></div>
+        <div class="setting-row"><div><label>Read and Export Access</label><p class="helper-text">Allow reasonable access to existing records and exports.</p></div><strong>Available</strong></div>
+        <div class="setting-row"><div><label>Restoring Full Access</label><p class="helper-text">Restore restricted features only after verified payment.</p></div><strong>Payment Verification Required</strong></div>
+        <p class="helper-text">The live billing system must calculate the grace period using server-side timestamps. A browser setting must never be able to override subscription restrictions.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>6. Billing History</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Invoice Number</th><th>Billing Date</th><th>Plan</th><th>Amount</th><th>Payment Status</th></tr></thead><tbody><tr><td colspan="5">No billing records available.</td></tr></tbody></table></div>
+        <p class="helper-text">Subscribers should be able to view and download invoices and payment receipts.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>7. Notification Preferences</h2>
+        <form id="notificationForm">
+            <div class="setting-row"><label for="paymentAlerts">Payment reminders</label><input type="checkbox" id="paymentAlerts" checked></div>
+            <div class="setting-row"><label for="overdueAlerts">Overdue payment alerts</label><input type="checkbox" id="overdueAlerts" checked></div>
+            <div class="setting-row"><label for="bookkeepingAlerts">Bookkeeping progress alerts</label><input type="checkbox" id="bookkeepingAlerts" checked></div>
+            <div class="setting-row"><label for="documentAlerts">Missing document reminders</label><input type="checkbox" id="documentAlerts" checked></div>
+            <div class="setting-row"><label for="securityAlerts">Security notifications</label><input type="checkbox" id="securityAlerts" checked></div>
+            <div class="form-group" style="margin-top:16px;"><label for="notificationEmail">Notification Email</label><input type="email" id="notificationEmail"></div>
+            <button type="submit" class="primary-btn">Save Notification Preferences</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>8. Security Settings</h2>
+        <div class="setting-row"><div><label>Password Management</label><p class="helper-text">Users must securely reset and change their passwords.</p></div><span>Authentication Provider Required</span></div>
+        <div class="setting-row"><div><label>Multi-Factor Authentication</label><p class="helper-text">Additional protection for user accounts.</p></div><span>Planned</span></div>
+        <div class="setting-row"><div><label>Session Management</label><p class="helper-text">Manage active sessions and logout activity.</p></div><span>Planned</span></div>
+        <div class="setting-row"><div><label>Audit Logs</label><p class="helper-text">Track important changes and user actions.</p></div><span>Planned</span></div>
+    </section>
+
+    <section class="section-card">
+        <h2>9. Privacy and Data Protection</h2>
+        <ul><li>Protect personal and financial information in accordance with POPIA.</li><li>Limit access to sensitive learner, parent and bank information.</li><li>Use secure authentication and encrypted data storage.</li><li>Maintain backups and a documented recovery process.</li><li>Keep audit records of important changes.</li><li>Provide appropriate data export and retention procedures.</li><li>Never expose one centre's records to another centre.</li></ul>
+    </section>
+
+    <footer>Prime Books | A product of Prime Business Hub</footer>
+</main>
+<script>
+    // Prototype only: settings and subscription choices are not saved.
+    function showNotice(message) { alert(message); }
+    function selectPlan(planName) {
+        alert(planName + " selected for demonstration. Subscription checkout is not connected yet.");
+    }
+    const formMessages = {
+        organisationForm: "Organisation profile interface is ready. Database connection is required.",
+        financialSettingsForm: "Financial preferences interface is ready. Database connection is required.",
+        notificationForm: "Notification preferences interface is ready. Notification service is required."
+    };
+    Object.keys(formMessages).forEach(function(formId) {
+        document.getElementById(formId).addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert(formMessages[formId]);
+        });
+    });
+</script>
+</body>
+</html>
