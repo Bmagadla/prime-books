@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .users-page { max-width: 1200px; margin: auto; padding: 24px; }
+        .page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .back-link { color: #087f5b; text-decoration: none; font-weight: 600; }
+        .notice { background: #eaf3ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin-bottom: 24px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .summary-card, .section-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+        .summary-card p { color: #64748b; margin: 0 0 8px; }
+        .summary-card h2 { color: #12304a; margin: 0; font-size: 25px; }
+        .section-card h2 { color: #12304a; margin-top: 0; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group label { font-weight: 600; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .primary-btn { background: #087f5b; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 18px; }
+        .secondary-btn { background: #e2e8f0; color: #12304a; border: none; padding: 9px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; min-width: 700px; border-collapse: collapse; }
+        th, td { padding: 13px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        th { background: #f1f5f9; color: #334155; }
+        .status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .active { background: #dcfce7; color: #166534; }
+        .pending { background: #fff4d6; color: #946200; }
+        .revoked { background: #fee2e2; color: #991b1b; }
+        .permission-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+        .permission-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 12px; }
+        .permission-item label { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; }
+        .helper-text { color: #64748b; font-size: 13px; }
+        .role-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+        .role-card h3 { color: #12304a; margin-top: 0; }
+        .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        footer { text-align: center; color: #64748b; padding: 20px; font-size: 13px; }
+        @media (max-width: 600px) { .users-page { padding: 14px; } .section-card { padding: 16px; } }
+    </style>
+</head>
+<body>
+<main class="users-page">
+    <div class="page-heading"><div><h1>User Management</h1><p>Manage users, invitations and centre access.</p></div><a href="index.html" class="back-link">← Back to Dashboard</a></div>
+    <div class="notice"><strong>Prototype notice:</strong> This page is a demonstration. User accounts, invitations and permissions are not yet connected to a secure authentication system. Use fictional information only.</div>
+
+    <section class="summary-grid">
+        <div class="summary-card"><p>Total Users</p><h2>0</h2></div><div class="summary-card"><p>Active Users</p><h2>0</h2></div><div class="summary-card"><p>Pending Invitations</p><h2>0</h2></div><div class="summary-card"><p>Revoked Access</p><h2>0</h2></div>
+    </section>
+
+    <section class="section-card">
+        <h2>1. Invite a User</h2>
+        <form id="inviteForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="fullName">Full Name *</label><input type="text" id="fullName" required></div>
+                <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" required></div>
+                <div class="form-group"><label for="phone">Contact Number</label><input type="tel" id="phone"></div>
+                <div class="form-group"><label for="role">Assign Role *</label><select id="role" required><option value="">Select role</option><option>Centre Director / Administrator</option><option>Bookkeeper</option><option>Accountant</option><option>Prime Business Hub Administrator</option></select></div>
+                <div class="form-group"><label for="organisation">Organisation / Centre *</label><select id="organisation" required><option value="">Select organisation</option><option>Sample ECD Centre A</option><option>Sample ECD Centre B</option><option>Sample ECD Centre C</option><option>Multiple Authorised Centres</option></select></div>
+                <div class="form-group"><label for="accessLevel">Access Level *</label><select id="accessLevel" required><option value="">Select access level</option><option>View Only</option><option>Capture and Edit</option><option>Review and Approve</option><option>Full Centre Administration</option></select></div>
+            </div>
+            <p class="helper-text">Invitations must be accepted by the invited person. Access should only become active after identity and authorisation checks.</p>
+            <button type="submit" class="primary-btn">Send Invitation</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>2. User Permissions</h2>
+        <p>Permissions should be assigned according to the user's responsibilities and authorised centres.</p>
+        <form id="permissionForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="permissionUser">Select User</label><select id="permissionUser"><option value="">Select user</option><option>Sample Bookkeeper</option><option>Sample Accountant</option><option>Sample Centre Director</option></select></div>
+                <div class="form-group"><label for="permissionCentre">Authorised Centre</label><select id="permissionCentre"><option value="">Select centre</option><option>Sample ECD Centre A</option><option>Sample ECD Centre B</option><option>Sample ECD Centre C</option></select></div>
+            </div>
+            <h3>Choose Permissions</h3>
+            <div class="permission-list">
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="view"> View financial records</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="transactions"> Capture transactions</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="edit"> Edit financial records</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="reconciliation"> Perform bank reconciliation</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="reports"> View and generate reports</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="approve"> Approve financial entries</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="documents"> Upload and manage documents</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="users"> Manage centre users</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="learners"> Manage learner and debtor records</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="creditors"> Manage supplier and creditor records</label></div>
+                <div class="permission-item"><label><input type="checkbox" name="permission" value="bank"> View restricted bank account information</label></div>
+            </div>
+            <button type="submit" class="primary-btn">Save Permission Settings</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>3. Role Responsibilities</h2>
+        <div class="role-grid">
+            <div class="role-card"><h3>Centre Director / Administrator</h3><ul><li>Manage centre profile.</li><li>Invite authorised professionals.</li><li>View centre reports.</li><li>Approve authorised financial activities.</li></ul></div>
+            <div class="role-card"><h3>Bookkeeper</h3><ul><li>Capture income and expenses.</li><li>Manage supporting documents.</li><li>Perform bank reconciliation.</li><li>Prepare bookkeeping reports.</li></ul></div>
+            <div class="role-card"><h3>Accountant</h3><ul><li>Review accounting records.</li><li>Review reconciliations.</li><li>Review and approve entries where authorised.</li><li>Prepare financial reports.</li></ul></div>
+            <div class="role-card"><h3>Prime Business Hub Administrator</h3><ul><li>Manage authorised client organisations.</li><li>Manage professional user access.</li><li>Monitor bookkeeping progress.</li><li>Manage platform administration.</li></ul></div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h2>4. Registered Users</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Assigned Centre</th><th>Access Status</th></tr></thead><tbody><tr><td colspan="5">No users registered.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section-card">
+        <h2>5. Invitation Register</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Invited User</th><th>Email</th><th>Assigned Role</th><th>Invitation Date</th><th>Status</th></tr></thead><tbody><tr><td colspan="5">No invitations sent.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section-card">
+        <h2>6. Access Management</h2>
+        <ul><li>Users must have individual accounts; shared logins are not permitted.</li><li>Users must only access organisations and centres they are authorised to manage.</li><li>Each organisation's data must remain isolated.</li><li>Multi-centre professionals must receive explicit access to each assigned centre.</li><li>Permissions must be checked by the backend on every protected action.</li><li>Access can be suspended or revoked without deleting financial records.</li><li>Important changes must be recorded in an audit trail.</li><li>Passwords must be securely managed by the authentication provider.</li><li>Multi-factor authentication should be supported.</li></ul>
+    </section>
+
+    <section class="section-card">
+        <h2>7. User Activity and Audit Trail</h2>
+        <p>Prime Books should maintain a record of important user activities, including:</p>
+        <ul><li>Successful and unsuccessful login attempts.</li><li>New user invitations and invitation acceptance.</li><li>Permission changes.</li><li>Financial records created or edited.</li><li>Approvals and rejected entries.</li><li>Document uploads and deletions.</li><li>Access suspension and revocation.</li></ul>
+        <p class="helper-text">Audit records must identify the user, organisation, action, date and time. Users must not be able to alter their own audit history.</p>
+    </section>
+
+    <footer>Prime Books | A product of Prime Business Hub</footer>
+</main>
+<script>
+    // Prototype only. No user invitations or permission changes are saved.
+    document.getElementById("inviteForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Invitation interface ready. Secure authentication and email integration are still required.");
+    });
+    document.getElementById("permissionForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Permission interface ready. Backend permission enforcement is still required.");
+    });
+</script>
+</body>
+</html>
