@@ -38,6 +38,7 @@ prime-books/
 ├── profile.html
 ├── notifications.html
 ├── activity-log.html
+├── backup-recovery.html
 ├── register.html
 ├── centres.html
 ├── users.html
