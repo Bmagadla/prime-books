@@ -35,6 +35,7 @@ Features will be developed and tested in stages. Planned functionality is not ne
 prime-books/
 ├── index.html
 ├── login.html
+├── register.html
 ├── centres.html
 ├── users.html
 ├── settings.html
