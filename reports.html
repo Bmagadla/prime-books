@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports | Prime Books</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .reports-page { max-width: 1200px; margin: auto; padding: 24px; }
+        .page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
+        .back-link { color: #087f5b; text-decoration: none; font-weight: 600; }
+        .notice { background: #eaf3ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin-bottom: 24px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .summary-card, .section-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+        .summary-card p { color: #64748b; margin: 0 0 10px; }
+        .summary-card h2 { color: #12304a; margin: 0; font-size: 25px; }
+        .section-card h2 { color: #12304a; margin-top: 0; margin-bottom: 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group label { font-weight: 600; color: #334155; }
+        .form-group input, .form-group select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .primary-btn { background: #087f5b; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 18px; }
+        .secondary-btn { background: #12304a; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; margin: 5px 5px 5px 0; }
+        .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+        .report-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; background: #f8fafc; }
+        .report-card h3 { color: #12304a; margin-top: 0; font-size: 16px; }
+        .report-card p { color: #64748b; font-size: 14px; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 13px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+        th { background: #f1f5f9; color: #334155; }
+        .helper-text { color: #64748b; font-size: 13px; }
+        .page-footer { text-align: center; color: #64748b; padding: 20px; font-size: 13px; }
+        @media (max-width: 600px) { .reports-page { padding: 14px; } .section-card { padding: 16px; } }
+    </style>
+</head>
+<body>
+<main class="reports-page">
+    <div class="page-heading">
+        <div><h1>Financial Reports</h1><p>Understand your ECD centre's financial position.</p></div>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+    <div class="notice"><strong>Prototype notice:</strong> This page shows the planned reporting interface. Financial calculations and report downloads will only work after the accounting database and reporting engine are connected. Do not use these sample screens for actual financial decisions.</div>
+
+    <section class="summary-grid">
+        <div class="summary-card"><p>Total Income</p><h2>R0.00</h2></div>
+        <div class="summary-card"><p>Total Expenses</p><h2>R0.00</h2></div>
+        <div class="summary-card"><p>Surplus / Deficit</p><h2>R0.00</h2></div>
+        <div class="summary-card"><p>Bank Balance</p><h2>R0.00</h2></div>
+    </section>
+
+    <section class="section-card">
+        <h2>1. Select Report Period</h2>
+        <form id="reportFilterForm">
+            <div class="form-grid">
+                <div class="form-group"><label for="reportCentre">ECD Centre *</label><select id="reportCentre" required><option value="">Select centre</option></select></div>
+                <div class="form-group"><label for="reportType">Report Type *</label><select id="reportType" required><option value="">Select report</option><option>Income and Expenditure</option><option>Funding Utilisation</option><option>Debtors Report</option><option>Creditors Report</option><option>Bank Reconciliation</option><option>Cash Flow</option><option>Trial Balance</option><option>Balance Sheet</option><option>Transaction Listing</option></select></div>
+                <div class="form-group"><label for="startDate">Start Date *</label><input type="date" id="startDate" required></div>
+                <div class="form-group"><label for="endDate">End Date *</label><input type="date" id="endDate" required></div>
+                <div class="form-group"><label for="reportFormat">Export Format</label><select id="reportFormat"><option>PDF</option><option>Excel</option><option>View on Screen</option></select></div>
+            </div>
+            <button type="submit" class="primary-btn">Generate Report</button>
+        </form>
+    </section>
+
+    <section class="section-card">
+        <h2>2. Available Financial Reports</h2>
+        <div class="report-grid">
+            <div class="report-card"><h3>Income and Expenditure</h3><p>Shows income received, expenses incurred and the resulting surplus or deficit.</p></div>
+            <div class="report-card"><h3>Funding Utilisation</h3><p>Shows funding received, eligible expenditure and remaining allocations.</p></div>
+            <div class="report-card"><h3>Debtors Report</h3><p>Shows outstanding learner fees, partial payments and overdue accounts.</p></div>
+            <div class="report-card"><h3>Creditors Report</h3><p>Shows supplier invoices, payments and outstanding liabilities.</p></div>
+            <div class="report-card"><h3>Bank Reconciliation</h3><p>Compares accounting records with bank statement transactions and identifies differences.</p></div>
+            <div class="report-card"><h3>Cash Flow Report</h3><p>Shows money moving into and out of the centre over a selected period.</p></div>
+            <div class="report-card"><h3>Trial Balance</h3><p>Lists account balances and checks that total debits equal total credits.</p></div>
+            <div class="report-card"><h3>Balance Sheet</h3><p>Shows assets, liabilities and accumulated funds at a selected date.</p></div>
+            <div class="report-card"><h3>Transaction Listing</h3><p>Provides a detailed list of recorded financial transactions.</p></div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h2>3. Income and Expenditure Preview</h2>
+        <div class="table-wrapper"><table><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody>
+            <tr><td>School Fees</td><td>R0.00</td></tr><tr><td>Government Funding</td><td>R0.00</td></tr><tr><td>Donations and Sponsorships</td><td>R0.00</td></tr><tr><td>Other Income</td><td>R0.00</td></tr><tr><td><strong>Total Income</strong></td><td><strong>R0.00</strong></td></tr>
+            <tr><td>Salaries and Wages</td><td>R0.00</td></tr><tr><td>Food and Groceries</td><td>R0.00</td></tr><tr><td>Rent and Utilities</td><td>R0.00</td></tr><tr><td>Educational Materials</td><td>R0.00</td></tr><tr><td>Other Expenses</td><td>R0.00</td></tr><tr><td><strong>Total Expenses</strong></td><td><strong>R0.00</strong></td></tr><tr><td><strong>Surplus / Deficit</strong></td><td><strong>R0.00</strong></td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="section-card">
+        <h2>4. Outstanding Debtors and Creditors</h2>
+        <div class="report-grid">
+            <div class="report-card"><h3>Outstanding Learner Fees</h3><p>Total unpaid school fees and other learner charges.</p><strong>R0.00</strong></div>
+            <div class="report-card"><h3>Outstanding Supplier Invoices</h3><p>Total unpaid supplier invoices and other creditor balances.</p><strong>R0.00</strong></div>
+        </div>
+        <p class="helper-text">Debtor and creditor reports will include ageing categories: current, 1–30 days, 31–60 days, 61–90 days and over 90 days.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>5. Financial Position</h2>
+        <p>Prime Books will distinguish the accounting surplus or deficit from the amount of cash actually available.</p>
+        <div class="table-wrapper"><table><thead><tr><th>Financial Measure</th><th>Amount</th></tr></thead><tbody>
+            <tr><td>Accounting Surplus / Deficit</td><td>R0.00</td></tr><tr><td>Bank Balance</td><td>R0.00</td></tr><tr><td>Cash on Hand</td><td>R0.00</td></tr><tr><td>Outstanding Debtors</td><td>R0.00</td></tr><tr><td>Outstanding Creditors</td><td>R0.00</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="section-card">
+        <h2>6. Download and Share Reports</h2>
+        <p>Planned options:</p>
+        <ul><li>Download reports as PDF.</li><li>Export financial data to Excel.</li><li>Print reports.</li><li>Share authorised reports with accountants and directors.</li><li>Prepare funding utilisation reports for funders.</li><li>Keep a record of generated reports.</li></ul>
+        <p class="helper-text">Report sharing will be permission-based. Sensitive financial information must not be publicly accessible.</p>
+    </section>
+
+    <section class="section-card">
+        <h2>7. Accounting and Reporting Controls</h2>
+        <ul><li>Reports must use approved and posted accounting entries.</li><li>Debits and credits must balance.</li><li>Bank balances must come from reconciled bank records.</li><li>Funding expenditure must not be counted twice.</li><li>Debtor payments must reduce outstanding balances correctly.</li><li>Supplier payments must reduce creditor balances correctly.</li><li>Reports must identify the centre and reporting period.</li><li>Corrections must retain an audit trail.</li></ul>
+    </section>
+
+    <footer class="page-footer">Prime Books | A product of Prime Business Hub</footer>
+</main>
+<script>
+    // Prototype only. No real financial calculations or downloads.
+    document.getElementById("reportFilterForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const start = document.getElementById("startDate").value;
+        const end = document.getElementById("endDate").value;
+        if (start > end) {
+            alert("The start date cannot be later than the end date.");
+            return;
+        }
+        alert("Report generation interface is ready. The accounting database and reporting engine are still required.");
+    });
+</script>
+</body>
+</html>
