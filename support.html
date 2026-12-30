@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Books Support</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .support-page { max-width: 760px; margin: 0 auto; padding: 28px 16px; }
+    .support-header { margin-bottom: 22px; }
+    .support-header h1 { color: var(--navy); margin-bottom: 6px; }
+    .support-card { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .support-card h2 { margin-top: 0; color: var(--navy); }
+    .support-card form { display: grid; gap: 12px; }
+    .support-card label { color: var(--navy); font-size: 13px; font-weight: 600; }
+    .support-card input, .support-card select, .support-card textarea { width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 7px; box-sizing: border-box; font: inherit; }
+    .support-card textarea { min-height: 130px; resize: vertical; }
+    .support-card .btn { width: fit-content; padding: 11px 17px; border: 0; border-radius: 7px; background: var(--green); color: white; font-weight: 600; cursor: pointer; }
+    .support-card .notice { margin-top: 20px; padding: 13px; border: 1px solid #f1d99c; border-radius: 7px; background: #fff8e7; color: #795b16; font-size: 12px; }
+    .support-back { display: inline-block; margin-top: 16px; color: var(--green-dark); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main class="support-page">
+  <header class="support-header">
+    <h1>Prime Books Support</h1>
+    <p>Get help with your Prime Books account and bookkeeping tools.</p>
+  </header>
+  <section class="support-card">
+    <h2>Contact Prime Books Support</h2>
+    <p>Complete the form to prepare a support request in WhatsApp. Review the message and press Send in WhatsApp.</p>
+    <form id="supportForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" autocomplete="name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" autocomplete="email" required>
+
+      <label for="centre">ECD Centre / Organisation</label>
+      <input type="text" id="centre" required>
+
+      <label for="category">Support Category</label>
+      <select id="category" required>
+        <option value="">Select a category</option>
+        <option>Account and Login</option>
+        <option>Bookkeeping</option>
+        <option>Bank Reconciliation</option>
+        <option>Learner Fees and Receipts</option>
+        <option>Funding and Reports</option>
+        <option>Subscription and Billing</option>
+        <option>Technical Problem</option>
+        <option>Other</option>
+      </select>
+
+      <label for="priority">Priority</label>
+      <select id="priority" required>
+        <option value="Normal">Normal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+
+      <label for="message">Describe Your Issue</label>
+      <textarea id="message" placeholder="Explain how we can assist you..." required></textarea>
+
+      <button class="btn" type="submit">Send Support Request via WhatsApp</button>
+    </form>
+    <div class="notice">WhatsApp will open with your support request prepared. Review the message and press Send. Please do not include passwords, banking credentials or sensitive learner information.</div>
+  </section>
+  <a class="support-back" href="index.html">← Back to Dashboard</a>
+</main>
+<script>
+  document.getElementById("supportForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const centre = document.getElementById("centre").value.trim();
+    const category = document.getElementById("category").value;
+    const priority = document.getElementById("priority").value;
+    const message = document.getElementById("message").value.trim();
+    const ticketNumber = "PB-" + Date.now().toString().slice(-8);
+    const whatsappNumber = "27649819118";
+    const ticketMessage =
+      "PRIME BOOKS SUPPORT REQUEST\n\n" +
+      "Ticket Reference: " + ticketNumber + "\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "ECD Centre: " + centre + "\n" +
+      "Category: " + category + "\n" +
+      "Priority: " + priority + "\n\n" +
+      "Issue Description:\n" + message + "\n\n" +
+      "Sent via Prime Books Support.";
+    const whatsappURL = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(ticketMessage);
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+</script>
+</body>
+</html>
