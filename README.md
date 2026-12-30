@@ -40,6 +40,7 @@ prime-books/
 ├── activity-log.html
 ├── backup-recovery.html
 ├── support.html
+├── about.html
 ├── register.html
 ├── centres.html
 ├── users.html
