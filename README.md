@@ -36,6 +36,7 @@ prime-books/
 ├── index.html
 ├── transactions.html
 ├── learners.html
+├── creditors.html
 ├── assets/
 │   ├── css/
 │   │   └── style.css
