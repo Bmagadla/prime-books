@@ -36,6 +36,7 @@ prime-books/
 ├── index.html
 ├── login.html
 ├── profile.html
+├── notifications.html
 ├── register.html
 ├── centres.html
 ├── users.html
