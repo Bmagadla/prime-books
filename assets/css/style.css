@@ -600,3 +600,162 @@ textarea {
         flex-direction: column;
     }
 }
+
+/* Transactions page */
+.page-header {
+    display: grid;
+    gap: 6px;
+    padding: 24px 36px;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy-dark);
+    color: var(--white);
+}
+
+.page-header h1,
+.page-header p {
+    margin: 0;
+}
+
+.page-header a {
+    margin-top: 6px;
+    color: #bfe2d7;
+    font-size: 12px;
+}
+
+.transactions-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 36px;
+}
+
+.transactions-page section {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.transactions-page section h2 {
+    margin: 0 0 18px;
+    color: var(--navy);
+}
+
+.transactions-page form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.transactions-page form label {
+    display: block;
+    margin-bottom: -10px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.transactions-page input,
+.transactions-page select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.transactions-page form button {
+    width: fit-content;
+    min-height: 42px;
+    grid-column: 1 / -1;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.transaction-summary .summary-grid {
+    margin: 12px 0;
+}
+
+.transaction-summary small {
+    color: var(--muted);
+}
+
+.reconciliation-status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.reconciliation-status article {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--page);
+}
+
+.reconciliation-status h3,
+.reconciliation-status p {
+    margin: 0;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.security-note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+body > footer {
+    padding: 18px 36px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .page-header,
+    .transactions-page {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .transactions-page {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .transactions-page section {
+        padding: 17px;
+    }
+
+    .transactions-page form,
+    .reconciliation-status {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-page form button {
+        grid-column: 1;
+    }
+}
